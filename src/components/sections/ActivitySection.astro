@@ -48,7 +48,7 @@ const activities = t.activity.items.map((item, i) => ({
 							data-animate="fade-up"
 						>
 							{/* Activity Image */}
-							<div class="h-90 w-full flex-shrink-0 overflow-hidden rounded-2xl sm:h-44 sm:w-44 md:h-48 md:w-48">
+							<div class="h-64 w-full flex-shrink-0 overflow-hidden rounded-2xl sm:h-44 sm:w-44 md:h-48 md:w-48">
 								<Image
 									src={activity.image}
 									alt={activity.name}
@@ -60,7 +60,7 @@ const activities = t.activity.items.map((item, i) => ({
 							</div>
 
 							{/* Activity Info + Booking */}
-							<div class="flex flex-2 flex-col justify-between sm:py-2">
+							<div class="flex flex-1 flex-col justify-between sm:py-2">
 								<div>
 									<h3 class="font-heading text-xl font-bold text-dark md:text-2xl">
 										{activity.name}

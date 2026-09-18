@@ -128,7 +128,7 @@ const chipActive = "bg-secondary text-dark";
 							return (
 								<a
 									href={`/${locale}/blog/${slug}/`}
-									class="blog-post-card group flex flex-col gap-4 rounded-2xl bg-white p-4 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md sm:flex-row sm:items-start"
+									class="blog-post-card no-touch-lift group flex flex-col gap-4 rounded-2xl bg-white p-4 shadow-sm transition-shadow duration-200 hover:shadow-md sm:flex-row sm:items-start"
 									data-blog-filters={filters}
 								>
 									<div class="aspect-video w-full flex-shrink-0 overflow-hidden rounded-xl sm:w-48">
@@ -138,7 +138,7 @@ const chipActive = "bg-secondary text-dark";
 												height={216}
 												src={post.data.heroImage}
 												alt={post.data.title}
-												class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-103"
+												class="h-full w-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.03]"
 											/>
 										) : (
 											<div class="flex h-full w-full items-center justify-center bg-secondary/20 text-xs text-dark/30">

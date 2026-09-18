@@ -1,15 +1,53 @@
 /* ─── GSAP Animation Utility Classes ───────────────────────────────── */
 /* These classes are used as hooks for GSAP ScrollTrigger animations.   */
 /* Initial states are set here; GSAP animates them in via gsap.ts.     */
+/* Crisp personality: short travel (20px/16px), soft custom ease-out.  */
 
 [data-animate="fade-up"] {
 	opacity: 0;
-	transform: translateY(40px);
+	transform: translateY(24px);
 }
 
 [data-animate="stagger"] > * {
 	opacity: 0;
-	transform: translateY(30px);
+	transform: translateY(20px);
+}
+
+/* ─── Scroll-hint pulse (replaces generic animate-bounce) ──────────── */
+/* Gentle opacity + 4px drift, 2.2s loop — calm, not attention-seeking. */
+@keyframes scroll-hint {
+	0%,
+	100% {
+		opacity: 0.45;
+		transform: translateY(0);
+	}
+	50% {
+		opacity: 1;
+		transform: translateY(4px);
+	}
+}
+
+.scroll-hint {
+	animation: scroll-hint 2.2s var(--ease-in-out) infinite;
+}
+
+/* ─── Press feedback (Emil: buttons must feel responsive) ──────────── */
+.pressable {
+	transition:
+		transform 160ms var(--ease-out),
+		background-color 160ms ease-out,
+		box-shadow 200ms ease-out;
+}
+
+.pressable:active {
+	transform: scale(0.97);
+}
+
+/* Touch devices: no sticky hover lift (hover only on fine pointers) */
+@media (hover: none) {
+	.no-touch-lift:hover {
+		transform: none;
+	}
 }
 
 /* ─── Keyframe Fallbacks (for non-JS / reduced-motion) ─────────────── */
@@ -18,5 +56,10 @@
 	[data-animate="stagger"] > * {
 		opacity: 1;
 		transform: none;
+	}
+
+	.scroll-hint {
+		animation: none;
+		opacity: 0.6;
 	}
 }

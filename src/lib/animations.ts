@@ -70,7 +70,7 @@ export async function initAnimations(): Promise<void> {
 
 	const skipEntrance = isReturningToVillaIndex();
 
-	// ── Fade-up on scroll ──────────────────────────────────────────────
+	// ── Fade-up on scroll (soft: 0.7s, 24px, expo.out ≈ custom ease-out) ─
 	const fadeUpElements = document.querySelectorAll('[data-animate="fade-up"]');
 	fadeUpElements.forEach((el) => {
 		if (skipEntrance) {
@@ -80,15 +80,15 @@ export async function initAnimations(): Promise<void> {
 
 		gsap.fromTo(
 			el,
-			{ opacity: 0, y: 40 },
+			{ opacity: 0, y: 24 },
 			{
 				opacity: 1,
 				y: 0,
-				duration: 0.8,
-				ease: "power2.out",
+				duration: 0.7,
+				ease: "expo.out",
 				scrollTrigger: {
 					trigger: el,
-					start: "top 85%",
+					start: "top 88%",
 					once: true,
 				},
 			},
@@ -106,13 +106,13 @@ export async function initAnimations(): Promise<void> {
 		const children = group.children;
 		gsap.fromTo(
 			children,
-			{ opacity: 0, y: 30 },
+			{ opacity: 0, y: 20 },
 			{
 				opacity: 1,
 				y: 0,
-				duration: 0.6,
-				stagger: 0.15,
-				ease: "power2.out",
+				duration: 0.65,
+				stagger: 0.09,
+				ease: "expo.out",
 				scrollTrigger: {
 					trigger: group,
 					start: "top 85%",

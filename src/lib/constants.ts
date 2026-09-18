@@ -12,7 +12,6 @@ export const CONTACT_EMAIL = "info@kasumiresort.com";
 export const WHATSAPP_NUMBER = "6285591189388";
 export const WHATSAPP_DISPLAY = "+62 855-9118-9388";
 export const ADDRESS = "TNGHS Cidahu, Sukabumi, Jawa Barat 43358";
-export const COORDINATES = { lat: -6.7415, lng: 106.6885 }; // approximate
 
 // ─── Social Links ─────────────────────────────────────────────────────
 export const SOCIAL_LINKS = {
@@ -35,10 +34,4 @@ export const NAV_LINKS: NavLink[] = [
 	{ label: "Blog", labelEn: "Blog", href: "/blog" },
 ];
 
-// ─── Blog Categories ──────────────────────────────────────────────────
-export const BLOG_CATEGORIES = [
-	"tips berkemah",
-	"wisata sukabumi",
-	"update resort",
-	"nature info",
-] as const;
+
