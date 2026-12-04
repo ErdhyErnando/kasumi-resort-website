@@ -1,0 +1,46 @@
+---
+/**
+ * CtaBand: warm paper panel with a headline and one amber booking button
+ * (artifact `.cta-band`). Used at the end of listing and detail pages.
+ */
+interface CtaBandProps {
+	headline: string;
+	buttonLabel: string;
+	href: string;
+	/** Open in a new tab (WhatsApp links). Default true. */
+	external?: boolean;
+	class?: string;
+}
+
+const {
+	headline,
+	buttonLabel,
+	href,
+	external = true,
+	class: className,
+} = Astro.props as CtaBandProps;
+---
+
+<div
+	class:list={[
+		"flex flex-wrap items-center justify-between gap-6 rounded-3xl bg-[#f6eddb]",
+		className,
+	]}
+	style="padding: clamp(32px, 5vw, 64px);"
+	data-animate="fade-up"
+>
+	<h2
+		class="max-w-[20ch] font-heading font-bold leading-[1.15] text-dark"
+		style="font-size: clamp(1.75rem, 1.35rem + 1.6vw, 2.75rem); text-wrap: balance;"
+	>
+		{headline}
+	</h2>
+	<a
+		href={href}
+		target={external ? "_blank" : undefined}
+		rel={external ? "noopener noreferrer" : undefined}
+		class="pressable inline-flex h-14 items-center justify-center rounded-full bg-accent px-7 text-base font-semibold text-dark hover:bg-[#e5ad2f]"
+	>
+		{buttonLabel}
+	</a>
+</div>

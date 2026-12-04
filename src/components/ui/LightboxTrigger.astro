@@ -1,0 +1,49 @@
+---
+/**
+ * LightboxTrigger: wraps a page image in a button that opens it in the
+ * page's <Lightbox /> dialog. Triggers sharing a `group` become one
+ * prev/next sequence (DOM order). The slot keeps the page's own <Image>
+ * (and any transition:name on it) untouched.
+ */
+import type { ImageMetadata } from "astro";
+import { getImage } from "astro:assets";
+
+interface LightboxTriggerProps {
+	/** Source image; a larger webp is generated for the lightbox view. */
+	src: ImageMetadata;
+	alt: string;
+	group: string;
+	/** Accessible label for the button, e.g. "Open photo 2 of 5". */
+	label: string;
+	class?: string;
+}
+
+const {
+	src,
+	alt,
+	group,
+	label,
+	class: className,
+} = Astro.props as LightboxTriggerProps;
+
+const full = await getImage({
+	src,
+	width: Math.min(1800, src.width),
+	format: "webp",
+});
+---
+
+<button
+	type="button"
+	data-lightbox-group={group}
+	data-lightbox-src={full.src}
+	data-lightbox-alt={alt}
+	aria-label={label}
+	aria-haspopup="dialog"
+	class:list={[
+		"group/lb relative block cursor-zoom-in overflow-hidden focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
+		className,
+	]}
+>
+	<slot />
+</button>

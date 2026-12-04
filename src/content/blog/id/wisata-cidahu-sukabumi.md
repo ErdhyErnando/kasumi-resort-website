@@ -1,6 +1,6 @@
 ---
 title: "5 Wisata di Cidahu Sukabumi yang Sayang Dilewatkan"
-description: "Dari kawasan konservasi hingga danau dan air terjun — ide perjalanan singkat di sekitar Cidahu untuk wisatawan lokal maupun mancanegara."
+description: "Dari kawasan konservasi hingga danau dan air terjun: ide perjalanan singkat di sekitar Cidahu untuk wisatawan lokal maupun mancanegara."
 pubDate: 2026-03-15
 heroImage: "/images/blog/placeholder.svg"
 author: "Kasumi Resort"
@@ -11,7 +11,7 @@ blogFilters:
   - wisata
 ---
 
-Cidahu, Sukabumi, berada di kaki kawasan **Taman Nasional Gunung Halimun Salak (TNGHS)**. Udara sejuk, jalan berlikau di antara perbukitan, dan banyak titik wisata alam yang ramah untuk akhir pekan. Berikut lima ide destinasi yang sering jadi favorit wisatawan lokal dan internasional — cocok dikombinasikan sebelum atau sesudah menginap di resort.
+Cidahu, Sukabumi, berada di kaki kawasan **Taman Nasional Gunung Halimun Salak (TNGHS)**. Udara sejuk, jalan berliku di antara perbukitan, dan banyak titik wisata alam yang ramah untuk akhir pekan. Berikut lima ide destinasi yang sering jadi favorit wisatawan lokal dan internasional, cocok dikombinasikan sebelum atau sesudah menginap di resort.
 
 ## 1. Taman Nasional Gunung Halimun Salak (jalur Cidahu)
 
@@ -19,7 +19,7 @@ Kawasan konservasi ini menawarkan hutan hujan tropis, jalur trekking bermandikan
 
 ## 2. Curug dan aliran air di sekitar Cidahu
 
-Di sepanjang lembah Sukabumi, **curug** (air terjun) menjadi daya tarik klasik: suara air, kolam kecil, dan suasana yang jauh dari hiruk pikuk kota. Pilih jalur yang sesuai kemampuan fisik, gunakan alas kaki anti slip, dan bawa bekal minimal ramah lingkungan — hindari plastik sekali pakai.
+Di sepanjang lembah Sukabumi, **curug** (air terjun) menjadi daya tarik klasik: suara air, kolam kecil, dan suasana yang jauh dari hiruk pikuk kota. Pilih jalur yang sesuai kemampuan fisik, gunakan alas kaki anti slip, dan bawa bekal minimal ramah lingkungan. Hindari plastik sekali pakai.
 
 ## 3. Situ Gunung dan jembatan gantung
 
@@ -27,11 +27,11 @@ Di sepanjang lembah Sukabumi, **curug** (air terjun) menjadi daya tarik klasik: 
 
 ## 4. Panorama pegunungan dan golden hour
 
-Sukabumi menyimpan banyak titik untuk melihat lapisan pegunungan dan kabut pagi. Bagi penggemar fotografi atau pendakian santai, menyicil waktu untuk **golden hour** bisa jadi momen paling berkesan — tanpa harus mengejar puncak yang ekstrem.
+Sukabumi menyimpan banyak titik untuk melihat lapisan pegunungan dan kabut pagi. Bagi penggemar fotografi atau pendakian santai, menyicil waktu untuk **golden hour** bisa jadi momen paling berkesan, tanpa harus mengejar puncak yang ekstrem.
 
 ## 5. Kuliner lokal & oleh-oleh khas daerah
 
-Setelah lelah mengeksplor alam, jeda sejenak di warung makan laut atau kopi daerah adalah cara enak mengenal Sukabumi. Cobalah hidangan khas, camilan tradisional, dan minuman hangat — pengalaman budaya melengkapi perjalanan alam Anda.
+Setelah lelah mengeksplor alam, jeda sejenak di warung makan laut atau kopi daerah adalah cara enak mengenal Sukabumi. Cobalah hidangan khas, camilan tradisional, dan minuman hangat. Pengalaman budaya melengkapi perjalanan alam Anda.
 
 ---
 

@@ -1,12 +1,23 @@
 import type { Locale } from "./utils";
 
 export type UiTranslations = {
-	hero: { line1: string; line2: string; scrollLabel: string };
-	intro: { text: string; images: { alt: string }[] };
+	hero: {
+		line1: string;
+		line2: string;
+		availabilityLabel: string;
+		availabilityMessage: string;
+		villaLabel: string;
+	};
+	/** `text` marks italic accent words with *asterisks*. */
+	intro: {
+		text: string;
+		images: { alt: string }[];
+		prevLabel: string;
+		nextLabel: string;
+	};
 	activity: {
 		headingLine1: string;
 		headingLine2: string;
-		headingLine3: string;
 		bookingLabel: string;
 		items: { name: string; description: string; waMessage: string }[];
 	};
@@ -15,11 +26,21 @@ export type UiTranslations = {
 		subtitle: string;
 		items: { name: string; description: string }[];
 	};
+	stay: {
+		headline: string;
+		items: {
+			name: string;
+			description: string;
+			linkLabel: string;
+			imageAlt: string;
+		}[];
+	};
 	location: {
 		line1: string;
 		line2: string;
-		distanceJakarta: string;
-		distanceBogor: string;
+		routes: { from: string; time: string }[];
+		mapAlt: string;
+		mapPeakLabel: string;
 	};
 	cta: { headline: string; buttonLabel: string };
 	navbar: { bookNow: string };
@@ -28,6 +49,8 @@ export type UiTranslations = {
 		followLabel: string;
 		privacyPolicy: string;
 		credit: string;
+		stayLabel: string;
+		galleryLabel: string;
 	};
 	villa: {
 		index: {
@@ -37,6 +60,9 @@ export type UiTranslations = {
 			from: string;
 			night: string;
 			viewDetail: string;
+			ctaHeadline: string;
+			ctaButton: string;
+			ctaMessage: string;
 		};
 		detail: {
 			breadcrumbHome: string;
@@ -62,22 +88,24 @@ export type UiTranslations = {
 			perfectFor: string;
 			exploreLabel: string;
 			exploreAreaLabel: string;
-			partOfLabel: string;
 			spotsValue: string;
-			pricingNoteTitle: string;
 			areasLabel: string;
 			areaLinkLabel: string;
 			areasPrevLabel: string;
 			areasNextLabel: string;
+			ctaHeadline: string;
+			ctaButton: string;
+			ctaMessage: string;
 		};
 		detail: {
 			breadcrumbHome: string;
 			breadcrumbCamping: string;
 			areasLabel: string;
 			spots: string;
+			areasCount: string;
+			category: string;
 			amenities: string;
 			perfectFor: string;
-			pricing: string;
 			bookingButton: string;
 			ctaHeadline: string;
 			ctaButton: string;
@@ -95,8 +123,6 @@ export type UiTranslations = {
 		ctaHeadline: string;
 		ctaReserveLabel: string;
 		reserveWhatsappMessage: string;
-		momentsImageAlts: [string, string, string, string];
-		campingImageAlts: [string, string, string, string, string];
 		guestVideosHeading: string;
 		guestVideoIframeTitle: string;
 	};
@@ -131,7 +157,39 @@ export type UiTranslations = {
 		post: {
 			breadcrumbAria: string;
 			breadcrumbBlog: string;
+			stayEyebrow: string;
+			stayHeadline: string;
+			stayLink: string;
+			morePosts: string;
 		};
+	};
+	/** Booking card on villa + camping detail pages (builds a WhatsApp message). */
+	booking: {
+		checkIn: string;
+		date: string;
+		nights: string;
+		guests: string;
+		area: string;
+		areaAny: string;
+		chooseDate: string;
+		notSelected: string;
+		nightsValue: string;
+		guestsValue: string;
+		estimate: string;
+		note: string;
+		prevMonth: string;
+		nextMonth: string;
+		decrease: string;
+		increase: string;
+		villaMessage: string;
+		campingMessage: string;
+	};
+	lightbox: {
+		dialogLabel: string;
+		openPhoto: string;
+		prev: string;
+		next: string;
+		close: string;
 	};
 };
 
@@ -139,28 +197,32 @@ const id: UiTranslations = {
 	hero: {
 		line1: "Tinggalkan kota",
 		line2: "Bangun di tengah kabut",
-		scrollLabel: "Scroll",
+		availabilityLabel: "Cek ketersediaan",
+		availabilityMessage:
+			"Halo Kasumi Resort, saya ingin cek ketersediaan villa / camping.",
+		villaLabel: "Lihat villa",
 	},
 
 	intro: {
-		text: "villa di tengah hutan, camping ground\ndengan pemandangan pegunungan sukabumi",
+		text: "*Villa* di tengah hutan, *camping ground* dengan pemandangan pegunungan Sukabumi.",
+		prevLabel: "Foto sebelumnya",
+		nextLabel: "Foto berikutnya",
 		images: [
-			{ alt: "Villa di tengah hutan Kasumi Resort" },
-			{ alt: "Camping ground dengan pemandangan gunung" },
-			{ alt: "Suasana alam Kasumi Resort" },
+			{ alt: "Tenda-tenda di camping ground berumput dengan latar hutan" },
+			{ alt: "Deretan villa A-frame di antara pohon tinggi" },
+			{ alt: "Tenda dan campervan di area camping saat malam" },
 		],
 	},
 
 	activity: {
-		headingLine1: "Aktivitas Seru",
-		headingLine2: "untuk kamu",
-		headingLine3: "dan Keluarga",
+		headingLine1: "Aktivitas seru",
+		headingLine2: "untuk kamu dan keluarga",
 		bookingLabel: "booking",
 		items: [
 			{
 				name: "ATV",
 				description:
-					"Jelajahi trek hutan dengan ATV — pengalaman memacu adrenalin di tengah alam Halimun Salak.",
+					"Jelajahi trek hutan dengan ATV, pengalaman memacu adrenalin di tengah alam Halimun Salak.",
 				waMessage: "Halo, saya tertarik dengan aktivitas ATV di Kasumi Resort.",
 			},
 			{
@@ -203,11 +265,36 @@ const id: UiTranslations = {
 		],
 	},
 
+	stay: {
+		headline: "Dua cara bermalam di Kasumi",
+		items: [
+			{
+				name: "Villa di tengah hutan",
+				description:
+					"Studio untuk berdua hingga villa dua lantai untuk 8 orang. Dapur dan kamar mandi pribadi di setiap unit.",
+				linkLabel: "Lihat semua villa",
+				imageAlt: "Villa Oka, villa kayu di antara pepohonan",
+			},
+			{
+				name: "Camping ground",
+				description:
+					"Riverside, Campervan Land, Deck, Valley, dan Sengon. Akses toilet dan listrik di setiap kategori.",
+				linkLabel: "Pilih area camping",
+				imageAlt: "Tenda di camping ground berumput dengan latar gunung",
+			},
+		],
+	},
+
 	location: {
 		line1: "Dekat dari kota",
 		line2: "Jauh dari kebisingan",
-		distanceJakarta: "2 jam dari Jakarta",
-		distanceBogor: "1,5 jam dari Bogor",
+		routes: [
+			{ from: "Dari Jakarta", time: "±2 jam" },
+			{ from: "Dari Bogor", time: "±1,5 jam" },
+		],
+		mapAlt:
+			"Peta kontur kawasan Kasumi Resort di lereng Gunung Salak, Cidahu, Sukabumi",
+		mapPeakLabel: "Gn. Salak",
 	},
 
 	cta: {
@@ -224,6 +311,8 @@ const id: UiTranslations = {
 		followLabel: "ikuti",
 		privacyPolicy: "kebijakan privasi",
 		credit: "kredit",
+		stayLabel: "menginap",
+		galleryLabel: "Galeri",
 	},
 
 	villa: {
@@ -235,6 +324,9 @@ const id: UiTranslations = {
 			from: "Mulai Rp",
 			night: "/malam",
 			viewDetail: "Lihat Detail",
+			ctaHeadline: "Belum yakin villa mana yang pas?",
+			ctaButton: "Minta rekomendasi via WhatsApp",
+			ctaMessage: "Halo Kasumi Resort, saya butuh rekomendasi villa.",
 		},
 		detail: {
 			breadcrumbHome: "Beranda",
@@ -258,29 +350,31 @@ const id: UiTranslations = {
 			title: "Camping di Kasumi",
 			label: "Camping Ground",
 			subtitle:
-				"79 spot camping dalam 5 kategori — Riverside, Campervan Land, Deck, Valley, dan Sengon.",
+				"79 spot camping dalam 5 kategori: Riverside, Campervan Land, Deck, Valley, dan Sengon.",
 			introText:
 				"Apakah kamu lebih suka berkemah di bawah hutan atau bangun dengan pemandangan pegunungan yang luas.",
 
 			perfectFor: "Cocok Untuk",
 			exploreLabel: "Lihat Detail Kategori",
 			exploreAreaLabel: "Lihat Detail Area",
-			partOfLabel: "Bagian dari {category}",
 			spotsValue: "{count} spot",
-			pricingNoteTitle: "Harga dinamis — tanya via WhatsApp",
 			areasLabel: "Area di kategori ini",
 			areaLinkLabel: "Lihat area",
 			areasPrevLabel: "Area sebelumnya",
 			areasNextLabel: "Area berikutnya",
+			ctaHeadline: "Bayangkan malam api unggun di sini",
+			ctaButton: "Booking camping",
+			ctaMessage: "Halo Kasumi Resort, saya ingin booking camping.",
 		},
 		detail: {
 			breadcrumbHome: "Beranda",
 			breadcrumbCamping: "Camping",
 			areasLabel: "Area di kategori ini",
 			spots: "Spot di zona ini",
+			areasCount: "Area",
+			category: "Kategori",
 			amenities: "Fasilitas",
 			perfectFor: "Cocok Untuk",
-			pricing: "Harga",
 			bookingButton: "Booking via WhatsApp",
 			ctaHeadline: "Bayangkan malam api unggun di sini",
 			ctaButton: "Pesan sekarang",
@@ -298,22 +392,9 @@ const id: UiTranslations = {
 		followLineAfter: " untuk bisa tampil di galeri kami!",
 		followInstagramAria: "Buka Instagram Kasumi Resort",
 		ctaHeadline: "Siap Menciptakan Momenmu Sendiri?",
-		ctaReserveLabel: "pesan sekarang",
+		ctaReserveLabel: "Pesan sekarang",
 		reserveWhatsappMessage:
 			"Halo, saya ingin tahu lebih lanjut tentang menginap di Kasumi Resort.",
-		momentsImageAlts: [
-			"Galeri momen di Kasumi Resort",
-			"Galeri momen di Kasumi Resort",
-			"Galeri momen di Kasumi Resort",
-			"Galeri momen di Kasumi Resort",
-		],
-		campingImageAlts: [
-			"Galeri camping dan komunitas Kasumi",
-			"Galeri camping dan komunitas Kasumi",
-			"Galeri camping dan komunitas Kasumi",
-			"Galeri camping dan komunitas Kasumi",
-			"Galeri camping dan komunitas Kasumi",
-		],
 		guestVideosHeading: "Video Tamu Kami",
 		guestVideoIframeTitle: "Video YouTube tamu Kasumi Resort",
 	},
@@ -352,7 +433,42 @@ const id: UiTranslations = {
 		post: {
 			breadcrumbAria: "Jejak navigasi artikel",
 			breadcrumbBlog: "Blog",
+			stayEyebrow: "Menginap di dekatnya",
+			stayHeadline: "Jadikan Kasumi titik awal petualanganmu",
+			stayLink: "Lihat villa",
+			morePosts: "Artikel lainnya",
 		},
+	},
+
+	booking: {
+		checkIn: "Check-in",
+		date: "Tanggal",
+		nights: "Malam",
+		guests: "Jumlah tamu",
+		area: "Area",
+		areaAny: "Bebas (rekomendasikan)",
+		chooseDate: "Pilih tanggal",
+		notSelected: "(belum dipilih)",
+		nightsValue: "{n} malam",
+		guestsValue: "{n} orang",
+		estimate: "{price} × {n} malam",
+		note: "Harga dan ketersediaan dikonfirmasi oleh tim kami.",
+		prevMonth: "Bulan sebelumnya",
+		nextMonth: "Bulan berikutnya",
+		decrease: "Kurangi",
+		increase: "Tambah",
+		villaMessage:
+			"Halo Kasumi Resort, saya ingin booking {name}.\nCheck-in: {date}\nDurasi: {nights} malam\nJumlah tamu: {guests} orang\nApakah tersedia?",
+		campingMessage:
+			"Halo Kasumi Resort, saya tertarik untuk booking camping {name}.\nArea: {area}\nTanggal: {date}\nDurasi: {nights} malam\nJumlah tamu: {guests} orang\nBisa info ketersediaan dan harganya?",
+	},
+
+	lightbox: {
+		dialogLabel: "Galeri foto",
+		openPhoto: "Buka foto {n} dari {total}",
+		prev: "Foto sebelumnya",
+		next: "Foto berikutnya",
+		close: "Tutup galeri",
 	},
 };
 
@@ -360,28 +476,32 @@ const en: UiTranslations = {
 	hero: {
 		line1: "Leave the city",
 		line2: "Wake up in the mist",
-		scrollLabel: "Scroll",
+		availabilityLabel: "Check availability",
+		availabilityMessage:
+			"Hello Kasumi Resort, I would like to check villa / camping availability.",
+		villaLabel: "View villas",
 	},
 
 	intro: {
-		text: "a villa in the heart of the forest,\ncamping ground with mountain views in sukabumi",
+		text: "*Villas* in the heart of the forest, a *camping ground* with mountain views of Sukabumi.",
+		prevLabel: "Previous photo",
+		nextLabel: "Next photo",
 		images: [
-			{ alt: "Kasumi Resort villa in the forest" },
-			{ alt: "Camping ground with mountain views" },
-			{ alt: "Nature scenery at Kasumi Resort" },
+			{ alt: "Tents on a grassy camping ground at the forest edge" },
+			{ alt: "A row of A-frame villas among tall trees" },
+			{ alt: "A tent and campervan at the camping area at night" },
 		],
 	},
 
 	activity: {
-		headingLine1: "Exciting Activities",
-		headingLine2: "for You",
-		headingLine3: "and Family",
+		headingLine1: "Exciting activities",
+		headingLine2: "for you and family",
 		bookingLabel: "book now",
 		items: [
 			{
 				name: "ATV",
 				description:
-					"Explore forest trails on an ATV — an adrenaline-pumping adventure in the heart of Halimun Salak.",
+					"Explore forest trails on an ATV, an adrenaline-pumping adventure in the heart of Halimun Salak.",
 				waMessage:
 					"Hello, I am interested in the ATV activity at Kasumi Resort.",
 			},
@@ -425,11 +545,36 @@ const en: UiTranslations = {
 		],
 	},
 
+	stay: {
+		headline: "Two ways to stay at Kasumi",
+		items: [
+			{
+				name: "Villas in the forest",
+				description:
+					"From studios for two to two-level villas for 8 guests. Every unit has its own kitchen and private bathroom.",
+				linkLabel: "View all villas",
+				imageAlt: "Villa Oka, a wooden villa among the trees",
+			},
+			{
+				name: "Camping ground",
+				description:
+					"Riverside, Campervan Land, Deck, Valley, and Sengon. Bathroom access and electricity in every category.",
+				linkLabel: "Choose a camping area",
+				imageAlt: "Tents on a grassy camping ground with mountains behind",
+			},
+		],
+	},
+
 	location: {
 		line1: "Close to the city",
 		line2: "Far from noise",
-		distanceJakarta: "2 hours from Jakarta",
-		distanceBogor: "1.5 hours from Bogor",
+		routes: [
+			{ from: "From Jakarta", time: "±2 hrs" },
+			{ from: "From Bogor", time: "±1.5 hrs" },
+		],
+		mapAlt:
+			"Contour map of the Kasumi Resort area on the slopes of Mount Salak, Cidahu, Sukabumi",
+		mapPeakLabel: "Mt. Salak",
 	},
 
 	cta: {
@@ -446,6 +591,8 @@ const en: UiTranslations = {
 		followLabel: "follow",
 		privacyPolicy: "privacy policy",
 		credit: "credit",
+		stayLabel: "stay",
+		galleryLabel: "Gallery",
 	},
 
 	villa: {
@@ -457,6 +604,9 @@ const en: UiTranslations = {
 			from: "Starts from Rp",
 			night: "/night",
 			viewDetail: "View Details",
+			ctaHeadline: "Not sure which villa fits?",
+			ctaButton: "Ask for a recommendation on WhatsApp",
+			ctaMessage: "Hello Kasumi Resort, I would like a villa recommendation.",
 		},
 		detail: {
 			breadcrumbHome: "Home",
@@ -480,28 +630,30 @@ const en: UiTranslations = {
 			title: "Camping at Kasumi",
 			label: "Camping Ground",
 			subtitle:
-				"79 camping pitches across 5 categories — Riverside, Campervan Land, Deck, Valley, and Sengon.",
+				"79 camping pitches across 5 categories: Riverside, Campervan Land, Deck, Valley, and Sengon.",
 			introText:
 				"Whether you prefer camping beneath tall forest or waking up to wide mountain views.",
 			perfectFor: "Perfect For",
 			exploreLabel: "View category details",
 			exploreAreaLabel: "View area details",
-			partOfLabel: "Part of {category}",
 			spotsValue: "{count} pitches",
-			pricingNoteTitle: "Dynamic pricing — ask via WhatsApp",
 			areasLabel: "Areas in this category",
 			areaLinkLabel: "View area",
 			areasPrevLabel: "Previous area",
 			areasNextLabel: "Next area",
+			ctaHeadline: "Imagine a campfire night here",
+			ctaButton: "Book camping",
+			ctaMessage: "Hello Kasumi Resort, I would like to book camping.",
 		},
 		detail: {
 			breadcrumbHome: "Home",
 			breadcrumbCamping: "Camping",
 			areasLabel: "Areas in this category",
 			spots: "Pitches in this zone",
+			areasCount: "Areas",
+			category: "Category",
 			amenities: "Amenities",
 			perfectFor: "Perfect For",
-			pricing: "Pricing",
 			bookingButton: "Book via WhatsApp",
 			ctaHeadline: "Imagine a campfire night here",
 			ctaButton: "Reserve now",
@@ -519,22 +671,9 @@ const en: UiTranslations = {
 		followLineAfter: " to be featured!",
 		followInstagramAria: "Open Kasumi Resort on Instagram",
 		ctaHeadline: "Ready to Create Your Own Moments?",
-		ctaReserveLabel: "reserve today",
+		ctaReserveLabel: "Reserve today",
 		reserveWhatsappMessage:
 			"Hello, I'd like to know more about staying at Kasumi Resort.",
-		momentsImageAlts: [
-			"Kasumi Resort gallery moment",
-			"Kasumi Resort gallery moment",
-			"Kasumi Resort gallery moment",
-			"Kasumi Resort gallery moment",
-		],
-		campingImageAlts: [
-			"Kasumi Resort camping and community",
-			"Kasumi Resort camping and community",
-			"Kasumi Resort camping and community",
-			"Kasumi Resort camping and community",
-			"Kasumi Resort camping and community",
-		],
 		guestVideosHeading: "Our guests' videos",
 		guestVideoIframeTitle: "Kasumi Resort guest YouTube video",
 	},
@@ -573,7 +712,42 @@ const en: UiTranslations = {
 		post: {
 			breadcrumbAria: "Article breadcrumbs",
 			breadcrumbBlog: "Blog",
+			stayEyebrow: "Stay nearby",
+			stayHeadline: "Make Kasumi the base for your adventure",
+			stayLink: "View villas",
+			morePosts: "More articles",
 		},
+	},
+
+	booking: {
+		checkIn: "Check-in",
+		date: "Date",
+		nights: "Nights",
+		guests: "Guests",
+		area: "Area",
+		areaAny: "Any (recommend one)",
+		chooseDate: "Choose a date",
+		notSelected: "(not chosen yet)",
+		nightsValue: "{n} nights",
+		guestsValue: "{n} guests",
+		estimate: "{price} × {n} nights",
+		note: "Rates and availability are confirmed by our team.",
+		prevMonth: "Previous month",
+		nextMonth: "Next month",
+		decrease: "Decrease",
+		increase: "Increase",
+		villaMessage:
+			"Hello Kasumi Resort, I would like to book {name}.\nCheck-in: {date}\nLength of stay: {nights} nights\nGuests: {guests}\nIs it available?",
+		campingMessage:
+			"Hello Kasumi Resort, I am interested in booking camping at {name}.\nArea: {area}\nDate: {date}\nLength of stay: {nights} nights\nGuests: {guests}\nCould you share availability and rates?",
+	},
+
+	lightbox: {
+		dialogLabel: "Photo gallery",
+		openPhoto: "Open photo {n} of {total}",
+		prev: "Previous photo",
+		next: "Next photo",
+		close: "Close gallery",
 	},
 };
 

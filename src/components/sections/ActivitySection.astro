@@ -1,8 +1,9 @@
 ---
 /**
- * ActivitySection — Showcases 3 main activities: ATV, Campfire, Trekking.
- * Sticky left panel with section title, scrollable right column of activity cards.
- * Green (#97BC62) background, rounded section block.
+ * ActivitySection: 3 main activities (ATV, campfire, trekking).
+ * Green (#97BC62) rounded block. Artifact layout on a 12-column grid: sticky
+ * heading in the left 4 columns, activity rows (4:3 photo beside text,
+ * hairline dividers) in the right 7.
  */
 import { Image } from "astro:assets";
 import activityAtv from "../../assets/activity-atv.webp";
@@ -16,86 +17,88 @@ const locale = (Astro.currentLocale ?? "id") as Locale;
 const t = useTranslations(locale);
 
 const activityImages = [activityAtv, activityCampfire, activityTrekking];
+// Per-photo focal points for the square/wide object-cover thumbs:
+// the campfire pit sits low in its frame, so it needs bottom anchoring.
+const activityPositions = ["object-center", "object-bottom", "object-center"];
 
 const activities = t.activity.items.map((item, i) => ({
 	...item,
-	image: activityImages[i],
+	image: activityImages[i]!,
+	position: activityPositions[i]!,
 }));
 ---
 
-<section class="px-4 py-24 md:px-8 lg:px-12 rounded-3xl bg-secondary">
-	<div class="overflow-hidden">
-		<div class="flex flex-col lg:flex-row">
-			<!-- Left Panel (Sticky) -->
-			<div
-				class="p-8 md:p-10 lg:sticky lg:top-0 lg:self-start lg:w-[38%] lg:p-14"
+<section
+	class="mx-3 rounded-3xl bg-secondary px-6 py-24 md:mx-5 md:px-10 md:py-28 lg:mx-6 lg:px-12 lg:py-32"
+>
+	<div
+		class="mx-auto grid max-w-7xl grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-6"
+	>
+		<!-- Sticky heading -->
+		<div class="lg:sticky lg:top-28 lg:col-span-4 lg:self-start">
+			<h2
+				class="font-heading font-bold leading-[1.15] text-dark"
+				style="font-size: clamp(1.75rem, 1.35rem + 1.6vw, 2.75rem); text-wrap: balance;"
 			>
-				<h2
-					class="font-heading text-2xl font-bold leading-tight text-dark md:text-3xl lg:text-4xl"
-				>
-					{t.activity.headingLine1}
-					<br />{t.activity.headingLine2}
-					<br />{t.activity.headingLine3}
-				</h2>
-			</div>
+				{t.activity.headingLine1}
+				<br />{t.activity.headingLine2}
+			</h2>
+		</div>
 
-			<!-- Right Column (Scrollable Activity Items) -->
-			<div class="flex-1 space-y-8 p-6 pt-0 md:p-10 md:pt-0 lg:p-14">
-				{
-					activities.map((activity) => (
-						<div
-							class="flex flex-col gap-5 sm:flex-row sm:items-start"
-							data-animate="fade-up"
-						>
-							{/* Activity Image */}
-							<div class="h-90 w-full flex-shrink-0 overflow-hidden rounded-2xl sm:h-44 sm:w-44 md:h-48 md:w-48">
-								<Image
-									src={activity.image}
-									alt={activity.name}
-									widths={[192, 384, 512]}
-									sizes="(min-width: 640px) 192px, 100vw"
-									loading="lazy"
-									class="h-full w-full object-cover"
-								/>
-							</div>
-
-							{/* Activity Info + Booking */}
-							<div class="flex flex-2 flex-col justify-between sm:py-2">
-								<div>
-									<h3 class="font-heading text-xl font-bold text-dark md:text-2xl">
-										{activity.name}
-									</h3>
-									<p class="mt-2 text-sm leading-relaxed text-dark/60 lg:max-w-sm">
-										{activity.description}
-									</p>
-								</div>
-								<a
-									href={getWhatsAppUrl(activity.waMessage)}
-									class="mt-3 inline-flex items-center gap-1 text-sm font-medium text-dark/70 transition-colors hover:text-dark"
-								>
-									{t.activity.bookingLabel}
-									<svg
-										xmlns="http://www.w3.org/2000/svg"
-										width="14"
-										height="14"
-										viewBox="0 0 24 24"
-										fill="none"
-										stroke="currentColor"
-										stroke-width="2"
-										stroke-linecap="round"
-										stroke-linejoin="round"
-									>
-										<>
-											<path d="M5 12h14" />
-											<path d="m12 5 7 7-7 7" />
-										</>
-									</svg>
-								</a>
-							</div>
+		<!-- Activity rows -->
+		<div class="flex flex-col lg:col-span-7 lg:col-start-6">
+			{
+				activities.map((activity, i) => (
+					<article
+						class:list={[
+							"grid grid-cols-1 gap-5 sm:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] sm:gap-6",
+							i === 0 ? "pb-8" : "border-t border-dark/15 py-8",
+						]}
+						data-animate="fade-up"
+					>
+						<div class="aspect-[4/3] overflow-hidden rounded-[14px]">
+							<Image
+								src={activity.image}
+								alt={activity.name}
+								widths={[384, 576, 768]}
+								sizes="(min-width: 1024px) 26vw, (min-width: 640px) 45vw, 100vw"
+								loading="lazy"
+								class:list={["h-full w-full object-cover", activity.position]}
+							/>
 						</div>
-					))
-				}
-			</div>
+
+						<div class="flex min-w-0 flex-col justify-center gap-3">
+							<h3
+								class="font-heading font-bold text-dark"
+								style="font-size: clamp(1.25rem, 1.12rem + 0.55vw, 1.625rem);"
+							>
+								{activity.name}
+							</h3>
+							<p class="leading-relaxed text-dark/70">{activity.description}</p>
+							<a
+								href={getWhatsAppUrl(activity.waMessage)}
+								target="_blank"
+								rel="noopener noreferrer"
+								class="group inline-flex w-fit items-center gap-1.5 text-[15px] font-semibold text-dark/80 transition-colors hover:text-dark"
+							>
+								{t.activity.bookingLabel}
+								<svg
+									aria-hidden="true"
+									viewBox="0 0 24 24"
+									fill="none"
+									stroke="currentColor"
+									stroke-width="1.8"
+									stroke-linecap="round"
+									stroke-linejoin="round"
+									class="h-4 w-4 transition-transform duration-200 ease-out group-hover:translate-x-[3px]"
+								>
+									<path d="M5 12h14M13 6l6 6-6 6" />
+								</svg>
+							</a>
+						</div>
+					</article>
+				))
+			}
 		</div>
 	</div>
 </section>

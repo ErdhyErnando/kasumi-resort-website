@@ -101,6 +101,20 @@ const pageTitle = title === SITE_NAME ? title : `${title} | ${SITE_NAME}`;
 		<meta name="twitter:description" content={description} />
 		<meta name="twitter:image" content={new URL(image, Astro.url)} />
 
+		<!-- Umami analytics (self-hosted, cookie-free). Production builds only, so
+		     local dev visits aren't counted. The tracker hooks history.pushState,
+		     so view-transition navigations are recorded as page views. -->
+		{
+			import.meta.env.PROD && (
+				<script
+					is:inline
+					defer
+					src="https://umami.erdhyernando.xyz/script.js"
+					data-website-id="53c02a39-bdb1-4301-b36e-d5c9c6b1f67d"
+				/>
+			)
+		}
+
 		<!-- Astro View Transitions -->
 		<ClientRouter />
 	</head>

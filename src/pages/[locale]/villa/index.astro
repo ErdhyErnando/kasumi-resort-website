@@ -2,6 +2,8 @@
 import { Image } from "astro:assets";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import SectionHeader from "@/components/ui/SectionHeader.astro";
+import CtaBand from "@/components/ui/CtaBand.astro";
+import { getWhatsAppUrl } from "@/lib/whatsapp";
 import { villas, formatVillaPrice } from "@/lib/villas";
 import { useTranslations } from "@/i18n/ui";
 import type { Locale } from "@/i18n/utils";
@@ -34,7 +36,7 @@ const t = useTranslations(locale);
 					villas.map((villa) => (
 						<a
 							href={`/${locale}/villa/${villa.id}`}
-							class="group overflow-hidden rounded-2xl border border-dark/10 bg-white shadow-xs transition-all duration-300 hover:-translate-y-1 hover:shadow-md"
+							class="no-touch-lift group overflow-hidden rounded-2xl border border-dark/10 bg-white shadow-xs transition-shadow duration-200 hover:shadow-md"
 						>
 							<Image
 								src={villa.heroImage}
@@ -43,7 +45,7 @@ const t = useTranslations(locale);
 								sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
 								loading="lazy"
 								transition:name={`villa-${villa.id}-image`}
-								class="aspect-square object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+								class="aspect-square object-cover transition-transform duration-300 ease-out group-hover:scale-[1.02]"
 							/>
 							<div class="space-y-3 p-5">
 								<h3 class="font-heading text-2xl text-dark">{villa.name}</h3>
@@ -62,6 +64,13 @@ const t = useTranslations(locale);
 					))
 				}
 			</div>
+
+			<CtaBand
+				class="mt-24"
+				headline={t.villa.index.ctaHeadline}
+				buttonLabel={t.villa.index.ctaButton}
+				href={getWhatsAppUrl(t.villa.index.ctaMessage)}
+			/>
 		</div>
 	</section>
 </BaseLayout>

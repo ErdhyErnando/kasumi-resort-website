@@ -1,0 +1,86 @@
+---
+/**
+ * StaySection: "Two ways to stay" (artifact layout). Left-aligned heading,
+ * then two photo-led cards (villa, camping), each a single link with the
+ * photo on top and text plus an arrow link below a hairline.
+ */
+import { Image } from "astro:assets";
+import villaImage from "../../assets/villa/oka-1.webp";
+import campingImage from "../../assets/intro-1.webp";
+import { useTranslations } from "../../i18n/ui";
+import type { Locale } from "../../i18n/utils";
+
+const locale = (Astro.currentLocale ?? "id") as Locale;
+const t = useTranslations(locale);
+
+const stayImages = [villaImage, campingImage];
+const stayHrefs = [`/${locale}/villa`, `/${locale}/camping`];
+
+const stays = t.stay.items.map((item, i) => ({
+	...item,
+	image: stayImages[i]!,
+	href: stayHrefs[i]!,
+}));
+---
+
+<section class="bg-highlight px-6 pb-32 md:px-10 md:pb-40 lg:px-12 lg:pb-48">
+	<div class="mx-auto max-w-7xl">
+		<!-- Spacing lives on the wrapper: global.css zeroes heading margins
+		     outside Tailwind's layers, so mb-* on the h2 itself is ignored. -->
+		<div class="mb-10 md:mb-12" data-animate="fade-up">
+			<h2
+				class="max-w-3xl font-heading font-bold leading-[1.15] text-dark"
+				style="font-size: clamp(1.75rem, 1.35rem + 1.6vw, 2.75rem); text-wrap: balance;"
+			>
+				{t.stay.headline}
+			</h2>
+		</div>
+
+		<div class="grid gap-10 md:grid-cols-2 md:gap-6" data-animate="stagger">
+			{
+				stays.map((stay) => (
+					<a href={stay.href} class="group flex min-w-0 flex-col gap-4">
+						<div class="aspect-[5/4] overflow-hidden rounded-[14px] bg-[#edf0e6]">
+							<Image
+								src={stay.image}
+								alt={stay.imageAlt}
+								widths={[480, 720, 960]}
+								sizes="(min-width: 768px) 50vw, 100vw"
+								loading="lazy"
+								class="h-full w-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.03]"
+							/>
+						</div>
+						<div class="flex flex-col gap-1.5">
+							<h3
+								class="font-heading font-bold text-dark"
+								style="font-size: clamp(1.25rem, 1.12rem + 0.55vw, 1.625rem);"
+							>
+								{stay.name}
+							</h3>
+							<p class="max-w-[52ch] leading-relaxed text-dark/70">
+								{stay.description}
+							</p>
+							<div class="mt-2 border-t border-[#e6dbc5] pt-3">
+								<span class="inline-flex items-center gap-2 text-[15px] font-semibold text-primary">
+									{stay.linkLabel}
+									<svg
+										aria-hidden="true"
+										viewBox="0 0 24 24"
+										fill="none"
+										stroke="currentColor"
+										stroke-width="1.8"
+										stroke-linecap="round"
+										stroke-linejoin="round"
+										class="h-4 w-4 transition-transform duration-200 ease-out group-hover:translate-x-[3px]"
+									>
+										<path d="M5 12h14M13 6l6 6-6 6" />
+									</svg>
+								</span>
+							</div>
+						</div>
+					</a>
+				))
+			}
+		</div>
+	</div>
+</section>
