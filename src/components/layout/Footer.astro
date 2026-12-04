@@ -39,9 +39,39 @@ const alternatePath = getLocalizedPath(
 
 		<!-- Links Grid -->
 		<div
-			class="grid grid-cols-1 gap-10 border-t border-highlight/15 pt-12 sm:grid-cols-2 lg:grid-cols-3"
+			class="grid grid-cols-1 gap-10 border-t border-highlight/15 pt-12 sm:grid-cols-2 lg:grid-cols-4"
 		>
-			<!-- Col 1: Contact -->
+			<!-- Col 1: Stay -->
+			<div>
+				<h3
+					class="mb-4 text-sm font-body! font-semibold uppercase tracking-widest text-highlight/40"
+				>
+					{t.footer.stayLabel}
+				</h3>
+				<ul class="space-y-2 text-sm font-medium text-highlight/80">
+					<li>
+						<a
+							href={`/${locale}/villa`}
+							class="transition-colors hover:text-highlight">Villa</a
+						>
+					</li>
+					<li>
+						<a
+							href={`/${locale}/camping`}
+							class="transition-colors hover:text-highlight">Camping</a
+						>
+					</li>
+					<li>
+						<a
+							href={`/${locale}/gallery`}
+							class="transition-colors hover:text-highlight"
+							>{t.footer.galleryLabel}</a
+						>
+					</li>
+				</ul>
+			</div>
+
+			<!-- Col 2: Contact -->
 			<div>
 				<h3
 					class="mb-4 text-sm font-body! font-semibold uppercase tracking-widest text-highlight/40"
@@ -66,7 +96,7 @@ const alternatePath = getLocalizedPath(
 				</div>
 			</div>
 
-			<!-- Col 2: Follow -->
+			<!-- Col 3: Follow -->
 			<div>
 				<h3
 					class="mb-4 text-sm font-body! font-semibold uppercase tracking-widest text-highlight/40"
@@ -103,8 +133,8 @@ const alternatePath = getLocalizedPath(
 				</ul>
 			</div>
 
-			<!-- Col 3: Address -->
-			<div class="sm:text-right lg:text-right">
+			<!-- Col 4: Address -->
+			<div class="lg:text-right">
 				<h3
 					class="mb-4 text-sm font-body! font-semibold uppercase tracking-widest text-highlight/40"
 				>

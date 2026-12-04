@@ -1,8 +1,8 @@
 ---
 /**
- * IntroSection — Brief orientation with large centered intro text
- * + horizontal scrolling 3-photo image carousel.
- * bg: --color-highlight. Text above, carousel below.
+ * IntroSection: centered serif statement (accent words italic + forest green)
+ * over a horizontal 3-photo carousel. From tablet up, prev/next arrows sit on
+ * the photo edges to show the strip scrolls; on phones it is swipe-only.
  */
 import { Image } from "astro:assets";
 import intro1 from "../../assets/intro-1.webp";
@@ -14,6 +14,9 @@ import type { Locale } from "../../i18n/utils";
 const locale = (Astro.currentLocale ?? "id") as Locale;
 const t = useTranslations(locale);
 
+// Split "*accent* text" into segments; odd indexes are the accent words.
+const statement = t.intro.text.split("*");
+
 const imageSrcs = [intro1, intro2, intro3];
 // Per-photo focal points: intro-3's subject (tent + stream) sits low in
 // the frame, so center-cropping would cut it off in the 3/2 cards.
@@ -23,31 +26,31 @@ const images = imageSrcs.map((src, i) => ({
 	alt: t.intro.images[i]!.alt,
 	position: imagePositions[i]!,
 }));
+
+const arrowClass =
+	"intro-arrow pressable absolute top-1/2 z-10 hidden h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full bg-highlight/90 text-dark shadow-md transition-opacity duration-200 hover:bg-highlight disabled:pointer-events-none disabled:opacity-0 md:inline-flex";
 ---
 
-<section class="bg-highlight py-32 md:py-28 lg:py-32">
-	<div class="mx-auto max-w-5xl">
-		<!-- Intro Text -->
-		<div class="mb-16 text-center" data-animate="fade-up">
-			<p
-				class="mx-auto max-w-2xl font-body text-xl leading-relaxed text-dark/80 md:text-2xl"
-			>
-				{
-					t.intro.text.split("\n").map((line, i) => (
-						<>
-							{i > 0 && <br class="hidden sm:inline" />}
-							{line}
-						</>
-					))
-				}
-			</p>
-		</div>
+<section class="bg-highlight py-32 md:py-40 lg:py-48">
+	<div class="mx-auto max-w-4xl px-6">
+		<p
+			class="mb-14 text-center font-heading text-dark md:mb-16"
+			style="font-size: clamp(1.6rem, 1.2rem + 1.7vw, 2.6rem); line-height: 1.3; letter-spacing: -0.01em; text-wrap: balance;"
+			data-animate="fade-up"
+		>
+			{
+				statement.map((part, i) =>
+					i % 2 === 1 ? <em class="text-primary">{part}</em> : part,
+				)
+			}
+		</p>
 	</div>
 
-	<!-- Image Carousel — overflows container edges for editorial feel -->
-	<div class="relative" data-animate="fade-up">
+	<!-- Image Carousel: overflows container edges for editorial feel -->
+	<div class="relative" data-animate="fade-up" data-intro-carousel>
 		<div
-			class="flex gap-5 overflow-x-auto scroll-smooth snap-x snap-mandatory pb-4 px-2 md:px-0 scrollbar-hide md:gap-6 lg:justify-center-safe"
+			data-intro-track
+			class="scrollbar-hide flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-smooth px-2 pb-4 md:gap-6 md:px-10 lg:justify-center-safe"
 		>
 			{
 				images.map((img, i) => (
@@ -67,6 +70,41 @@ const images = imageSrcs.map((src, i) => ({
 				))
 			}
 		</div>
+
+		<button
+			type="button"
+			data-intro-prev
+			aria-label={t.intro.prevLabel}
+			class:list={[arrowClass, "left-4 lg:left-6"]}
+		>
+			<svg
+				aria-hidden="true"
+				viewBox="0 0 24 24"
+				fill="none"
+				stroke="currentColor"
+				stroke-width="2"
+				stroke-linecap="round"
+				stroke-linejoin="round"
+				class="h-5 w-5"><path d="m15 18-6-6 6-6"></path></svg
+			>
+		</button>
+		<button
+			type="button"
+			data-intro-next
+			aria-label={t.intro.nextLabel}
+			class:list={[arrowClass, "right-4 lg:right-6"]}
+		>
+			<svg
+				aria-hidden="true"
+				viewBox="0 0 24 24"
+				fill="none"
+				stroke="currentColor"
+				stroke-width="2"
+				stroke-linecap="round"
+				stroke-linejoin="round"
+				class="h-5 w-5"><path d="m9 18 6-6-6-6"></path></svg
+			>
+		</button>
 	</div>
 </section>
 
@@ -80,3 +118,40 @@ const images = imageSrcs.map((src, i) => ({
 		display: none;
 	}
 </style>
+
+<script>
+	let introAbort: AbortController | null = null;
+
+	/** Wire the intro carousel arrows: scroll one card, hide at either end. */
+	function initIntroCarousel(): void {
+		introAbort?.abort();
+		introAbort = new AbortController();
+		const { signal } = introAbort;
+		const root = document.querySelector("[data-intro-carousel]");
+		if (!root) return;
+		const track = root.querySelector<HTMLElement>("[data-intro-track]");
+		const prev = root.querySelector<HTMLButtonElement>("[data-intro-prev]");
+		const next = root.querySelector<HTMLButtonElement>("[data-intro-next]");
+		if (!track || !prev || !next) return;
+
+		const update = (): void => {
+			const max = track.scrollWidth - track.clientWidth;
+			prev.disabled = track.scrollLeft <= 4;
+			next.disabled = track.scrollLeft >= max - 4;
+		};
+		const step = (dir: 1 | -1): void => {
+			const card = track.firstElementChild as HTMLElement | null;
+			const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+			const amount = (card?.offsetWidth ?? track.clientWidth) + gap;
+			track.scrollBy({ left: dir * amount });
+		};
+
+		prev.addEventListener("click", () => step(-1), { signal });
+		next.addEventListener("click", () => step(1), { signal });
+		track.addEventListener("scroll", update, { passive: true, signal });
+		window.addEventListener("resize", update, { passive: true, signal });
+		update();
+	}
+
+	document.addEventListener("astro:page-load", initIntroCarousel);
+</script>

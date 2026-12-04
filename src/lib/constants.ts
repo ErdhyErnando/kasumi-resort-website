@@ -33,5 +33,3 @@ export const NAV_LINKS: NavLink[] = [
 	{ label: "Kontak", labelEn: "Contact", href: "/contact" },
 	{ label: "Blog", labelEn: "Blog", href: "/blog" },
 ];
-
-

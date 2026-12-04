@@ -65,10 +65,14 @@ a {
 	text-decoration: none;
 }
 
-img {
-	max-width: 100%;
-	height: auto;
-	display: block;
+/* In the base layer so Tailwind utilities (h-full, w-auto…) can override it;
+   unlayered, this beat every utility and broke object-cover images. */
+@layer base {
+	img {
+		max-width: 100%;
+		height: auto;
+		display: block;
+	}
 }
 
 /* ─── Prose (blog/content) ─────────────────────────────────────────── */

@@ -292,8 +292,8 @@ export const villas: VillaContent[] = [
 			en: "1 bedroom, 1 bathroom, kitchen. Quiet intimate stay for couples or individuals.",
 		},
 		description: {
-			id: "Villa Mori adalah akomodasi intim untuk pasangan atau traveler solo yang menginginkan ketenangan lebih. Dengan 1 kamar tidur, 1 kamar mandi, dan dapur, villa ini dirancang untuk istirahat berkualitas di tengah hutan Cidahu — bangun pagi dengan udara segar pegunungan dan nikmati sore yang tenang di teras. Cocok untuk honeymoon, liburan singkat berdua, atau perjalanan kerja yang butuh fokus dan privasi.",
-			en: "Villa Mori is an intimate hideaway for couples or solo travelers seeking extra quiet. With 1 bedroom, 1 bathroom, and a kitchen, it is designed for quality rest in the Cidahu forest — wake up to fresh mountain air and enjoy calm afternoons on the terrace. Ideal for honeymoons, short couple getaways, or work trips needing focus and privacy.",
+			id: "Villa Mori adalah akomodasi intim untuk pasangan atau traveler solo yang menginginkan ketenangan lebih. Dengan 1 kamar tidur, 1 kamar mandi, dan dapur, villa ini dirancang untuk istirahat berkualitas di tengah hutan Cidahu. Bangun pagi dengan udara segar pegunungan dan nikmati sore yang tenang di teras. Cocok untuk honeymoon, liburan singkat berdua, atau perjalanan kerja yang butuh fokus dan privasi.",
+			en: "Villa Mori is an intimate hideaway for couples or solo travelers seeking extra quiet. With 1 bedroom, 1 bathroom, and a kitchen, it is designed for quality rest in the Cidahu forest. Wake up to fresh mountain air and enjoy calm afternoons on the terrace. Ideal for honeymoons, short couple getaways, or work trips needing focus and privacy.",
 		},
 		// TODO(photos): swap villaFallback for mori-1…mori-5.webp when they land.
 		heroImage: villaFallback,

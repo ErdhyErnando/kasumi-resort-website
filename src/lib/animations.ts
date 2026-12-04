@@ -85,6 +85,8 @@ export async function initAnimations(): Promise<void> {
 				opacity: 1,
 				y: 0,
 				duration: 0.7,
+				// Optional per-element stagger, e.g. data-animate-delay="0.08".
+				delay: Number((el as HTMLElement).dataset.animateDelay) || 0,
 				ease: "expo.out",
 				scrollTrigger: {
 					trigger: el,

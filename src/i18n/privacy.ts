@@ -22,8 +22,8 @@ export interface PrivacyContent {
 	sections: PrivacySection[];
 }
 
-const EFFECTIVE_ID = "8 September 2026";
-const EFFECTIVE_EN = "September 8, 2026";
+const EFFECTIVE_ID = "4 Desember 2026";
+const EFFECTIVE_EN = "December 4, 2026";
 
 const id: PrivacyContent = {
 	title: "Kebijakan Privasi",
@@ -32,7 +32,7 @@ const id: PrivacyContent = {
 	updatedLabel: "Terakhir diperbarui",
 	updatedDate: EFFECTIVE_ID,
 	intro:
-		"Kasumi Resort menghormati privasi Anda. Situs ini adalah halaman informasi — tidak ada akun, tidak ada formulir, dan tidak ada cookie pelacakan milik kami. Kebijakan ini menjelaskan data apa yang kami terima saat Anda menghubungi atau memesan, dan bagaimana kami menjaganya.",
+		"Kasumi Resort menghormati privasi Anda. Situs ini adalah halaman informasi: tidak ada akun, tidak ada formulir, dan tidak ada cookie pelacakan milik kami. Kebijakan ini menjelaskan data apa yang kami terima saat Anda menghubungi atau memesan, dan bagaimana kami menjaganya.",
 	sections: [
 		{
 			heading: "Data yang kami kumpulkan",
@@ -56,13 +56,21 @@ const id: PrivacyContent = {
 		{
 			heading: "Analitik situs",
 			paragraphs: [
-				"Kami menggunakan Cloudflare Web Analytics untuk memahami kunjungan secara umum (misalnya halaman populer). Layanan ini mengutamakan privasi: tidak memakai cookie dan hanya menyimpan statistik agregat yang tidak mengidentifikasi individu.",
+				"Kami menggunakan Umami, alat analitik sumber terbuka yang kami jalankan di server sendiri, untuk memahami kunjungan secara umum: halaman yang dibuka, situs perujuk, jenis perangkat dan browser, bahasa, serta perkiraan negara. Umami tidak memakai cookie, tidak menyimpan alamat IP, dan tidak membuat profil pengunjung lintas situs. Data ini tidak dibagikan kepada pihak lain.",
+				"Kami juga dapat menggunakan Cloudflare Web Analytics, yang sama-sama tidak memakai cookie dan hanya menyimpan statistik agregat yang tidak mengidentifikasi individu.",
+			],
+		},
+		{
+			heading: "Cookie dan penyimpanan di perangkat",
+			paragraphs: [
+				"Situs ini tidak memasang cookie sendiri, baik untuk pelacakan, iklan, maupun preferensi, dan tidak menyimpan data pribadi di perangkat Anda.",
+				"Beberapa konten pihak ketiga yang disematkan, yaitu peta Google Maps di halaman kontak dan video YouTube di halaman galeri, dapat memasang cookie atau penyimpanan serupa milik penyedianya saat dimuat. Hal ini diatur oleh kebijakan privasi Google. Anda dapat memblokir atau menghapus cookie kapan saja melalui pengaturan browser; situs ini tetap berfungsi tanpanya.",
 			],
 		},
 		{
 			heading: "Layanan pihak ketiga",
 			paragraphs: [
-				"Situs ini dimuat melalui Cloudflare (hosting dan keamanan). Halaman kontak menyematkan peta Google Maps — saat peta dimuat, Google dapat memproses data sesuai kebijakan privasinya. Percakapan WhatsApp tunduk pada kebijakan privasi WhatsApp/Meta.",
+				"Situs ini dimuat melalui Cloudflare (hosting dan keamanan). Halaman kontak menyematkan peta Google Maps dan halaman galeri menyematkan video YouTube. Saat konten tersebut dimuat, Google dapat memproses data sesuai kebijakan privasinya. Percakapan WhatsApp tunduk pada kebijakan privasi WhatsApp/Meta.",
 			],
 		},
 		{
@@ -99,7 +107,7 @@ const en: PrivacyContent = {
 	updatedLabel: "Last updated",
 	updatedDate: EFFECTIVE_EN,
 	intro:
-		"Kasumi Resort respects your privacy. This site is an information page — no accounts, no forms, and no first-party tracking cookies. This policy explains what data we receive when you contact or book with us, and how we look after it.",
+		"Kasumi Resort respects your privacy. This site is an information page: no accounts, no forms, and no first-party tracking cookies. This policy explains what data we receive when you contact or book with us, and how we look after it.",
 	sections: [
 		{
 			heading: "Data we collect",
@@ -123,13 +131,21 @@ const en: PrivacyContent = {
 		{
 			heading: "Site analytics",
 			paragraphs: [
-				"We use Cloudflare Web Analytics to understand visits in general terms (for example, popular pages). It is privacy-first: cookie-free and limited to aggregate statistics that do not identify individuals.",
+				"We use Umami, an open-source analytics tool we run on our own server, to understand visits in general terms: pages viewed, referring sites, device and browser type, language, and approximate country. Umami uses no cookies, does not store IP addresses, and builds no cross-site visitor profiles. This data is not shared with anyone else.",
+				"We may also use Cloudflare Web Analytics, which is likewise cookie-free and limited to aggregate statistics that do not identify individuals.",
+			],
+		},
+		{
+			heading: "Cookies and on-device storage",
+			paragraphs: [
+				"This site sets no cookies of its own, whether for tracking, advertising, or preferences, and stores no personal data on your device.",
+				"Some embedded third-party content, namely the Google Map on the contact page and the YouTube videos on the gallery page, may set cookies or similar storage belonging to those providers when it loads. This is governed by Google's privacy policy. You can block or clear cookies at any time in your browser settings; this site works without them.",
 			],
 		},
 		{
 			heading: "Third-party services",
 			paragraphs: [
-				"This site is served through Cloudflare (hosting and security). The contact page embeds a Google Map — when the map loads, Google may process data under its own privacy policy. WhatsApp conversations are subject to the WhatsApp/Meta privacy policy.",
+				"This site is served through Cloudflare (hosting and security). The contact page embeds a Google Map and the gallery page embeds YouTube videos. When that content loads, Google may process data under its own privacy policy. WhatsApp conversations are subject to the WhatsApp/Meta privacy policy.",
 			],
 		},
 		{

@@ -2,6 +2,8 @@
 import { Image } from "astro:assets";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import SectionHeader from "@/components/ui/SectionHeader.astro";
+import CtaBand from "@/components/ui/CtaBand.astro";
+import { getWhatsAppUrl } from "@/lib/whatsapp";
 import { campings, campingSpotsCount } from "@/lib/camping";
 import { useTranslations } from "@/i18n/ui";
 import type { Locale } from "@/i18n/utils";
@@ -14,9 +16,6 @@ const { locale } = Astro.params as { locale: Locale };
 const t = useTranslations(locale);
 function formatSpotsValue(template: string, count: number): string {
 	return template.replace("{count}", count.toString());
-}
-function formatPartOf(template: string, category: string): string {
-	return template.replace("{category}", category);
 }
 
 const localizedCampings = campings.map((camping) => ({
@@ -34,11 +33,9 @@ const localizedCampings = campings.map((camping) => ({
 	areas: camping.areas.map((area) => ({
 		id: area.id,
 		name: area.name,
-		spots: area.spots,
 		spotsLabel: formatSpotsValue(t.camping.index.spotsValue, area.spots.length),
 		href: `/${locale}/camping/${area.id}`,
 	})),
-	pricingNote: camping.pricingNote[locale],
 	exploreHref: `/${locale}/camping/${camping.id}`,
 	amenities: camping.amenities.map((item) => item[locale]),
 	perfectFor: camping.perfectFor.map((item) => item[locale]),
@@ -179,13 +176,6 @@ const campingsJson = JSON.stringify(
 					</div>
 
 					<div class="space-y-5">
-						<p
-							id="camping-area-eyebrow"
-							data-part-of-template={t.camping.index.partOfLabel}
-							class="text-xs font-semibold tracking-widest text-dark/50 uppercase"
-						>
-							{formatPartOf(t.camping.index.partOfLabel, initialCamping.name)}
-						</p>
 						<div class="flex flex-wrap items-start justify-between gap-4">
 							<div class="min-w-0 flex-1 space-y-2">
 								<h3
@@ -274,21 +264,6 @@ const campingsJson = JSON.stringify(
 						<p id="camping-description" class="leading-relaxed text-dark/70">
 							{initialCamping.description}
 						</p>
-						<ul id="camping-spots-list" class="flex flex-wrap gap-1.5">
-							{
-								initialArea.spots.map((spot) => (
-									<li class="rounded-full bg-dark/10 px-2.5 py-1 text-xs text-dark/90">
-										{spot}
-									</li>
-								))
-							}
-						</ul>
-						<p
-							id="camping-pricing-note"
-							class="rounded-xl bg-highlight p-4 text-sm leading-relaxed font-medium text-dark"
-						>
-							{initialCamping.pricingNote}
-						</p>
 						<div class="flex flex-wrap items-center gap-3">
 							<a
 								id="camping-explore"
@@ -342,6 +317,16 @@ const campingsJson = JSON.stringify(
 		</div>
 	</section>
 
+	<section class="px-6 pb-24 md:pb-28">
+		<div class="mx-auto w-full max-w-6xl">
+			<CtaBand
+				headline={t.camping.index.ctaHeadline}
+				buttonLabel={t.camping.index.ctaButton}
+				href={getWhatsAppUrl(t.camping.index.ctaMessage)}
+			/>
+		</div>
+	</section>
+
 	<script
 		is:inline
 		id="camping-data"
@@ -353,7 +338,6 @@ const campingsJson = JSON.stringify(
 		interface CampingAreaJson {
 			id: string;
 			name: string;
-			spots: string[];
 			spotsLabel: string;
 			href: string;
 		}
@@ -366,7 +350,6 @@ const campingsJson = JSON.stringify(
 			description: string;
 			spotsLabel: string;
 			areas: CampingAreaJson[];
-			pricingNote: string;
 			exploreHref: string;
 			amenities: string[];
 			perfectFor: string[];
@@ -438,17 +421,12 @@ const campingsJson = JSON.stringify(
 				areaIndex: safeIndex,
 			};
 
-			const eyebrowElement = document.getElementById("camping-area-eyebrow");
 			const nameElement = document.getElementById("camping-name");
 			const spotsElement = document.getElementById("camping-spots");
 			const counterElement = document.getElementById("camping-counter");
 			const dotsElement = document.getElementById("camping-dots");
-			const spotsListElement = document.getElementById("camping-spots-list");
 			const taglineElement = document.getElementById("camping-tagline");
 			const descriptionElement = document.getElementById("camping-description");
-			const pricingNoteElement = document.getElementById(
-				"camping-pricing-note",
-			);
 			const exploreElement = document.getElementById(
 				"camping-explore",
 			) as HTMLAnchorElement | null;
@@ -471,15 +449,6 @@ const campingsJson = JSON.stringify(
 				img.classList.toggle("opacity-0", !isActive);
 				img.classList.toggle("pointer-events-none", !isActive);
 			});
-			if (eyebrowElement) {
-				const template =
-					eyebrowElement.getAttribute("data-part-of-template") ??
-					"Part of {category}";
-				eyebrowElement.textContent = template.replace(
-					"{category}",
-					selected.name,
-				);
-			}
 			if (nameElement) nameElement.textContent = area.name;
 			if (spotsElement) spotsElement.textContent = area.spotsLabel;
 			if (counterElement)
@@ -492,16 +461,6 @@ const campingsJson = JSON.stringify(
 					)
 					.join("");
 			}
-			if (spotsListElement) {
-				spotsListElement.innerHTML = area.spots
-					.map(
-						(spot) =>
-							`<li class="rounded-full bg-dark/10 px-2.5 py-1 text-xs text-dark/90">${escapeHtml(spot)}</li>`,
-					)
-					.join("");
-			}
-			if (pricingNoteElement)
-				pricingNoteElement.textContent = selected.pricingNote;
 			if (exploreElement) exploreElement.setAttribute("href", area.href);
 			if (categoryLinkElement)
 				categoryLinkElement.setAttribute("href", selected.exploreHref);

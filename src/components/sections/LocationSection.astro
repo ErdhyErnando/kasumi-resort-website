@@ -1,7 +1,12 @@
 ---
 /**
- * LocationSection — Dark-themed card with embedded Google Map + text content.
- * Rounded dark card. Two-column: map embed left, text right.
+ * LocationSection: deep-forest band (artifact layout). Copy on the left
+ * (heading, route times, address link), a static topographic map on the right.
+ *
+ * The map (public/images/maps/kasumi-topo.svg) is real terrain, generated
+ * offline from AWS Terrain Tiles (SRTM elevation, 40 m contours, 200 m index
+ * lines) plus OpenStreetMap roads and streams, recolored in brand tones.
+ * No third-party script or iframe loads on the homepage.
  */
 import { ADDRESS } from "../../lib/constants";
 import { useTranslations } from "../../i18n/ui";
@@ -9,74 +14,107 @@ import type { Locale } from "../../i18n/utils";
 
 const locale = (Astro.currentLocale ?? "id") as Locale;
 const t = useTranslations(locale);
+
+const MAPS_URL = "https://maps.google.com/?q=KASUMI+Resorts+Enjoy+Living";
+/** Marker positions as % of the map frame (from the map's projection). */
+const PIN = { x: 43.74, y: 67.36 };
+const PEAK = { x: 62.86, y: 19.08 };
 ---
 
-<section class="px-4 py-20 md:px-8 lg:px-12">
-	<div class="mx-auto max-w-6xl h-full">
-		<div class="overflow-hidden rounded-3xl bg-dark" data-animate="fade-up">
-			<div class="grid grid-cols-1 lg:grid-cols-2">
-				<!-- Map Embed -->
-				<div
-					class="flex items-center justify-start p-6 lg:p-8 min-h-[450px] lg:min-h-[600px]"
+<section
+	class="mx-3 rounded-3xl bg-[#1d3d1f] px-6 py-24 text-highlight md:mx-5 md:px-10 md:py-28 lg:mx-6 lg:px-12 lg:py-32"
+>
+	<div
+		class="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-6"
+	>
+		<!-- Copy -->
+		<div class="flex flex-col gap-6 lg:col-span-5" data-animate="fade-up">
+			<h2
+				class="font-heading font-bold leading-[1.15] text-highlight!"
+				style="font-size: clamp(1.75rem, 1.35rem + 1.6vw, 2.75rem); text-wrap: balance;"
+			>
+				<span class="block">{t.location.line1}</span>
+				<span class="block">{t.location.line2}</span>
+			</h2>
+
+			<dl class="flex flex-col border-t border-highlight/15 tabular-nums">
+				{
+					t.location.routes.map((route) => (
+						<div class="flex items-baseline justify-between gap-4 border-b border-highlight/15 py-3.5">
+							<dt class="text-highlight/70">{route.from}</dt>
+							<dd class="m-0 font-heading text-xl">{route.time}</dd>
+						</div>
+					))
+				}
+			</dl>
+
+			<a
+				href={MAPS_URL}
+				target="_blank"
+				rel="noopener noreferrer"
+				class="inline-flex w-fit items-center gap-2 text-base font-medium text-highlight/90! underline decoration-highlight/40! underline-offset-4 transition-colors hover:text-highlight! hover:decoration-highlight!"
+			>
+				{ADDRESS}
+				<svg
+					aria-hidden="true"
+					width="14"
+					height="14"
+					viewBox="0 0 24 24"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="2"
+					stroke-linecap="round"
+					stroke-linejoin="round"
 				>
-					<div
-						class="h-full min-h-[380px] w-full overflow-hidden rounded-xl border border-white/10 shadow-lg lg:min-h-[500px]"
-					>
-						<iframe
-							src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1588.0!2d106.716366!3d-6.74877!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69d3f85ae8cd67%3A0xd9d73a79a3daa796!2sKASUMI%20Resorts%20-%20Enjoy%20Living!5e0!3m2!1sen!2sus!4v1700000000000!5m2!1sen!2sus"
-							width="100%"
-							height="100%"
-							class="block w-full h-full"
-							style="border:0;"
-							allowfullscreen=""
-							loading="lazy"
-							referrerpolicy="no-referrer-when-downgrade"
-							title="Kasumi Resort Location"
-						>
-						</iframe>
-					</div>
-				</div>
+					<path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"
+					></path>
+					<polyline points="15 3 21 3 21 9"></polyline>
+					<line x1="10" y1="14" x2="21" y2="3"></line>
+				</svg>
+			</a>
+		</div>
 
-				<!-- Text Content -->
-				<div class="flex flex-col justify-center p-8 md:p-10 lg:p-14">
-					<h2
-						class="font-heading text-3xl font-bold leading-tight text-accent! md:text-4xl"
-					>
-						<span class="block">{t.location.line1}</span>
-						<span class="block">{t.location.line2}</span>
-					</h2>
+		<!-- Static topographic map -->
+		<figure class="m-0 lg:col-span-6 lg:col-start-7" data-animate="fade-up">
+			<div
+				class="relative aspect-[4/3] overflow-hidden rounded-3xl bg-[#1d3d1f] ring-1 ring-highlight/10"
+			>
+				<img
+					src="/images/maps/kasumi-topo.svg"
+					alt={t.location.mapAlt}
+					width="800"
+					height="600"
+					loading="lazy"
+					decoding="async"
+					class="absolute inset-0 h-full w-full object-cover"
+				/>
 
-					<div class="mt-8 space-y-3 text-base text-highlight/70!">
-						<p>{t.location.distanceJakarta}</p>
-						<p>{t.location.distanceBogor}</p>
-					</div>
+				<span
+					class="pointer-events-none absolute -translate-x-1/2 -translate-y-1/2 font-heading text-xs italic text-highlight/60"
+					style={`left: ${PEAK.x}%; top: ${PEAK.y}%;`}
+					aria-hidden="true"
+				>
+					▲ {t.location.mapPeakLabel}
+				</span>
 
-					<a
-						href="https://maps.google.com/?q=TNGHS+Cidahu+Sukabumi+Jawa+Barat+43358"
-						target="_blank"
-						rel="noopener noreferrer"
-						class="mt-8 inline-flex items-center gap-2 text-base font-medium text-highlight/90! underline decoration-highlight/40! underline-offset-4 transition-colors! hover:text-highlight! hover:decoration-highlight!"
+				<div
+					class="pointer-events-none absolute flex -translate-x-1/2 -translate-y-full flex-col items-center gap-1.5"
+					style={`left: ${PIN.x}%; top: ${PIN.y}%;`}
+					aria-hidden="true"
+				>
+					<span
+						class="whitespace-nowrap rounded-full bg-highlight px-2.5 py-1.5 text-[12.5px] font-medium text-dark shadow-lg"
 					>
-						{ADDRESS}
-						<svg
-							xmlns="http://www.w3.org/2000/svg"
-							width="14"
-							height="14"
-							viewBox="0 0 24 24"
-							fill="none"
-							stroke="currentColor"
-							stroke-width="2"
-							stroke-linecap="round"
-							stroke-linejoin="round"
-						>
-							<path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"
-							></path>
-							<polyline points="15 3 21 3 21 9"></polyline>
-							<line x1="10" y1="14" x2="21" y2="3"></line>
-						</svg>
-					</a>
+						Kasumi Resort
+					</span>
+					<i
+						class="block h-3.5 w-3.5 translate-y-1/2 rounded-full bg-accent shadow-[0_0_0_6px_rgba(242,193,78,0.25)]"
+					></i>
 				</div>
 			</div>
-		</div>
+			<figcaption class="mt-2 text-right text-[11px] text-highlight/40">
+				© OpenStreetMap contributors · SRTM / AWS Terrain Tiles
+			</figcaption>
+		</figure>
 	</div>
 </section>

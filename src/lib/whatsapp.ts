@@ -8,5 +8,3 @@ export function getWhatsAppUrl(message?: string): string {
 	if (!message) return base;
 	return `${base}?text=${encodeURIComponent(message)}`;
 }
-
-

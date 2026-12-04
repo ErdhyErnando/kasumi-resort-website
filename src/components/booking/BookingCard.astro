@@ -1,0 +1,339 @@
+---
+/**
+ * BookingCard: sticky sidebar card on villa + camping detail pages.
+ * Guests pick a date, nights and guest count (camping category pages also
+ * pick an area); the card fills a WhatsApp message and, for villas, shows an
+ * estimated total. Every control is custom (date popover calendar, steppers,
+ * listbox) so nothing falls back to unstyled browser widgets.
+ */
+import { useTranslations } from "../../i18n/ui";
+import type { Locale } from "../../i18n/utils";
+import { WHATSAPP_NUMBER } from "../../lib/constants";
+
+interface BookingCardProps {
+	mode: "villa" | "camping";
+	/** Villa name, or camping category / area name used in the message. */
+	name: string;
+	/** Villa nightly price in IDR (villa mode only). */
+	price?: number;
+	/** Upper bound for the guest stepper. */
+	maxGuests: number;
+	defaultGuests?: number;
+	/** Camping category pages: areas offered in the area listbox. */
+	areas?: string[];
+	/** Camping area pages: the fixed area written into the message. */
+	fixedArea?: string;
+	class?: string;
+}
+
+const {
+	mode,
+	name,
+	price,
+	maxGuests,
+	defaultGuests = Math.min(2, maxGuests),
+	areas = [],
+	fixedArea,
+	class: className,
+} = Astro.props as BookingCardProps;
+
+const locale = (Astro.currentLocale ?? "id") as Locale;
+const t = useTranslations(locale);
+const b = t.booking;
+
+const formatIdr = (value: number): string =>
+	`Rp${value.toLocaleString("id-ID")}`;
+
+const config = {
+	mode,
+	name,
+	price: price ?? 0,
+	locale: locale === "en" ? "en-GB" : "id-ID",
+	whatsapp: WHATSAPP_NUMBER,
+	template: mode === "villa" ? b.villaMessage : b.campingMessage,
+	notSelected: b.notSelected,
+	estimate: b.estimate,
+	nightsValue: b.nightsValue,
+	guestsValue: b.guestsValue,
+	areaAny: b.areaAny,
+	fixedArea: fixedArea ?? "",
+};
+
+const showAreaPicker = mode === "camping" && !fixedArea && areas.length > 0;
+const areaOptions = [b.areaAny, ...areas];
+
+const fieldLabel =
+	"text-xs font-semibold uppercase tracking-[0.06em] text-dark/55";
+const control =
+	"flex h-12 w-full items-center rounded-lg border border-[#e6dbc5] bg-highlight px-3 text-left text-[15px] text-dark transition-[border-color,box-shadow] duration-200 hover:border-dark/30 focus-visible:border-primary focus-visible:shadow-[0_0_0_3px_#e1eadb] focus-visible:outline-none";
+const stepButton =
+	"pressable inline-flex h-12 w-12 shrink-0 items-center justify-center text-dark/70 transition-colors hover:text-dark disabled:pointer-events-none disabled:opacity-30";
+---
+
+<div
+	data-booking
+	data-config={JSON.stringify(config)}
+	class:list={[
+		"flex flex-col gap-4 rounded-3xl border border-[#e6dbc5] bg-white p-6 shadow-[0_18px_40px_-18px_rgba(29,61,31,0.28),0_2px_6px_rgba(29,61,31,0.06)]",
+		className,
+	]}
+>
+	{
+		mode === "villa" && price ? (
+			<div class="flex flex-wrap items-baseline gap-2">
+				<strong class="font-heading text-[1.75rem] font-bold text-dark tabular-nums">
+					{formatIdr(price)}
+				</strong>
+				<span class="text-sm text-dark/55">
+					{t.villa.index.night.replace("/", "/ ")}
+				</span>
+			</div>
+		) : (
+			<p class="font-heading text-2xl font-bold text-dark">
+				{t.hero.availabilityLabel}
+			</p>
+		)
+	}
+
+	<div class="grid grid-cols-1 gap-3">
+		{
+			showAreaPicker && (
+				<div class="relative flex flex-col gap-1.5" data-area-picker>
+					<span class={fieldLabel} id="booking-area-label">
+						{b.area}
+					</span>
+					<button
+						type="button"
+						data-area-button
+						aria-haspopup="listbox"
+						aria-expanded="false"
+						aria-labelledby="booking-area-label booking-area-value"
+						class:list={[control, "justify-between gap-2"]}
+					>
+						<span id="booking-area-value" data-area-value class="truncate">
+							{b.areaAny}
+						</span>
+						<svg
+							aria-hidden="true"
+							viewBox="0 0 24 24"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="1.8"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+							class="h-4 w-4 shrink-0 text-dark/50"
+						>
+							<path d="m6 9 6 6 6-6" />
+						</svg>
+					</button>
+					<ul
+						data-area-list
+						role="listbox"
+						tabindex="-1"
+						aria-labelledby="booking-area-label"
+						hidden
+						class="absolute inset-x-0 top-full z-30 mt-1.5 max-h-64 overflow-y-auto rounded-xl border border-[#e6dbc5] bg-white p-1.5 shadow-[0_18px_40px_-18px_rgba(29,61,31,0.35)]"
+					>
+						{areaOptions.map((option, i) => (
+							<li
+								role="option"
+								data-area-option={option}
+								aria-selected={i === 0 ? "true" : "false"}
+								class="flex cursor-pointer items-center justify-between gap-2 rounded-lg px-3 py-2.5 text-[15px] text-dark aria-selected:bg-[#e1eadb] aria-selected:font-semibold data-[active=true]:bg-highlight"
+							>
+								{option}
+							</li>
+						))}
+					</ul>
+				</div>
+			)
+		}
+
+		<!-- Date (custom calendar popover) -->
+		<div class="relative flex flex-col gap-1.5" data-date-picker>
+			<span class={fieldLabel} id="booking-date-label">
+				{mode === "villa" ? b.checkIn : b.date}
+			</span>
+			<button
+				type="button"
+				data-date-button
+				aria-haspopup="dialog"
+				aria-expanded="false"
+				aria-labelledby="booking-date-label booking-date-value"
+				class:list={[control, "justify-between gap-2"]}
+			>
+				<span id="booking-date-value" data-date-value class="text-dark/50"
+					>{b.chooseDate}</span
+				>
+				<svg
+					aria-hidden="true"
+					viewBox="0 0 24 24"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="1.6"
+					stroke-linecap="round"
+					stroke-linejoin="round"
+					class="h-[18px] w-[18px] shrink-0 text-primary"
+				>
+					<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"></rect>
+					<path d="M3.5 9.5h17M8 3v4M16 3v4"></path>
+				</svg>
+			</button>
+			<div
+				data-calendar
+				role="dialog"
+				aria-labelledby="booking-date-label"
+				hidden
+				class="absolute inset-x-0 top-full z-30 mt-1.5 rounded-2xl border border-[#e6dbc5] bg-white p-3 shadow-[0_18px_40px_-18px_rgba(29,61,31,0.35)]"
+			>
+				<div class="mb-2 flex items-center justify-between">
+					<button
+						type="button"
+						data-cal-prev
+						aria-label={b.prevMonth}
+						class="pressable inline-flex h-9 w-9 items-center justify-center rounded-full text-dark/70 hover:bg-highlight hover:text-dark disabled:pointer-events-none disabled:opacity-30"
+					>
+						<svg
+							aria-hidden="true"
+							viewBox="0 0 24 24"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="1.8"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+							class="h-4 w-4"><path d="m15 18-6-6 6-6"></path></svg
+						>
+					</button>
+					<p
+						data-cal-title
+						aria-live="polite"
+						class="font-heading text-base font-bold text-dark"
+					>
+					</p>
+					<button
+						type="button"
+						data-cal-next
+						aria-label={b.nextMonth}
+						class="pressable inline-flex h-9 w-9 items-center justify-center rounded-full text-dark/70 hover:bg-highlight hover:text-dark"
+					>
+						<svg
+							aria-hidden="true"
+							viewBox="0 0 24 24"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="1.8"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+							class="h-4 w-4"><path d="m9 18 6-6-6-6"></path></svg
+						>
+					</button>
+				</div>
+				<div
+					data-cal-weekdays
+					aria-hidden="true"
+					class="grid grid-cols-7 pb-1 text-center text-[11px] font-semibold uppercase tracking-wide text-dark/45"
+				>
+				</div>
+				<div data-cal-grid role="grid" class="grid grid-cols-7 gap-0.5"></div>
+			</div>
+		</div>
+
+		<div class="grid grid-cols-2 gap-3">
+			<!-- Nights stepper -->
+			<div class="flex flex-col gap-1.5">
+				<span class={fieldLabel}>{b.nights}</span>
+				<div
+					data-stepper="nights"
+					data-min="1"
+					data-max="14"
+					data-value="1"
+					class="flex h-12 items-center rounded-lg border border-[#e6dbc5] bg-highlight"
+				>
+					<button
+						type="button"
+						data-step="-1"
+						aria-label={`${b.decrease} ${b.nights.toLowerCase()}`}
+						class={stepButton}>−</button
+					>
+					<output
+						data-step-value
+						aria-live="polite"
+						class="flex-1 text-center text-[15px] font-semibold text-dark tabular-nums"
+						>1</output
+					>
+					<button
+						type="button"
+						data-step="1"
+						aria-label={`${b.increase} ${b.nights.toLowerCase()}`}
+						class={stepButton}>+</button
+					>
+				</div>
+			</div>
+
+			<!-- Guests stepper -->
+			<div class="flex flex-col gap-1.5">
+				<span class={fieldLabel}>{b.guests}</span>
+				<div
+					data-stepper="guests"
+					data-min="1"
+					data-max={maxGuests}
+					data-value={defaultGuests}
+					class="flex h-12 items-center rounded-lg border border-[#e6dbc5] bg-highlight"
+				>
+					<button
+						type="button"
+						data-step="-1"
+						aria-label={`${b.decrease} ${b.guests.toLowerCase()}`}
+						class={stepButton}>−</button
+					>
+					<output
+						data-step-value
+						aria-live="polite"
+						class="flex-1 text-center text-[15px] font-semibold text-dark tabular-nums"
+						>{defaultGuests}</output
+					>
+					<button
+						type="button"
+						data-step="1"
+						aria-label={`${b.increase} ${b.guests.toLowerCase()}`}
+						class={stepButton}>+</button
+					>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	{
+		mode === "villa" && price ? (
+			<div class="flex justify-between gap-3 border-t border-dashed border-[#e6dbc5] pt-3 text-[15px] tabular-nums">
+				<span data-estimate-label class="text-dark/70">
+					{b.estimate.replace("{price}", formatIdr(price)).replace("{n}", "1")}
+				</span>
+				<strong data-estimate-total class="font-semibold text-dark">
+					{formatIdr(price)}
+				</strong>
+			</div>
+		) : null
+	}
+
+	<a
+		data-booking-send
+		href={`https://wa.me/${WHATSAPP_NUMBER}`}
+		target="_blank"
+		rel="noopener noreferrer"
+		class="pressable inline-flex h-14 w-full items-center justify-center rounded-full bg-accent px-6 text-base font-semibold text-dark hover:bg-[#e5ad2f]"
+	>
+		{
+			mode === "villa"
+				? t.villa.detail.bookingButton
+				: t.camping.detail.bookingButton
+		}
+	</a>
+	<p class="text-center text-[12.5px] text-dark/55">{b.note}</p>
+</div>
+
+<script>
+	import { initBookingCards } from "../../lib/booking";
+
+	document.addEventListener("astro:page-load", initBookingCards);
+</script>

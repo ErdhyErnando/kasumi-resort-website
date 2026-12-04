@@ -6,6 +6,12 @@ import { type CollectionEntry, getCollection, render } from "astro:content";
 import BlogPost from "@/layouts/BlogPost.astro";
 import type { Locale } from "@/i18n/utils";
 
+/** Locale folder and slug from a blog entry id like "id/healing-alam-ilmiah". */
+function splitId(id: string): { locale: string; slug: string } {
+	const segments = id.split("/");
+	return { locale: segments[0] ?? "", slug: segments.slice(1).join("/") };
+}
+
 export async function getStaticPaths() {
 	const posts = await getCollection("blog");
 	return posts.map((post) => {
@@ -29,8 +35,32 @@ type Props = { post: CollectionEntry<"blog"> };
 
 const { post } = Astro.props;
 const { Content } = await render(post);
+
+// "More articles": 2 other posts in the same locale, same category first,
+// then newest first.
+const current = splitId(post.id);
+const related = (await getCollection("blog"))
+	.filter((entry) => {
+		const { locale } = splitId(entry.id);
+		return locale === current.locale && entry.id !== post.id;
+	})
+	.sort((a, b) => {
+		const sameA = a.data.category === post.data.category ? 1 : 0;
+		const sameB = b.data.category === post.data.category ? 1 : 0;
+		if (sameA !== sameB) return sameB - sameA;
+		return b.data.pubDate.valueOf() - a.data.pubDate.valueOf();
+	})
+	.slice(0, 2)
+	.map((entry) => ({
+		href: `/${current.locale}/blog/${splitId(entry.id).slug}/`,
+		title: entry.data.title,
+		category: entry.data.category,
+		heroImage: entry.data.heroImage,
+		pubDate: entry.data.pubDate,
+		readingTimeMinutes: entry.data.readingTimeMinutes,
+	}));
 ---
 
-<BlogPost {...post.data}>
+<BlogPost {...post.data} related={related}>
 	<Content />
 </BlogPost>

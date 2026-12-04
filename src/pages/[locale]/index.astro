@@ -1,7 +1,7 @@
 ---
 /**
  * Landing Page — Kasumi Resort Marketing Homepage
- * 8 sections: Hero, Intro, Activity, Facilities, Stay, Location, CTA, Footer (via layout)
+ * 8 sections: Hero, Intro, Stay, Activity, Facilities, Location, CTA, Footer (via layout)
  */
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import HeroSection from "@/components/sections/HeroSection.astro";
@@ -25,9 +25,9 @@ const description = locale === "en" ? SITE_DESCRIPTION_EN : SITE_DESCRIPTION;
 <BaseLayout description={description}>
 	<HeroSection />
 	<IntroSection />
+	<StaySection />
 	<ActivitySection />
 	<FacilitiesSection />
-	<StaySection />
 	<LocationSection />
 	<CTASection />
 </BaseLayout>

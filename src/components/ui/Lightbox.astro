@@ -1,0 +1,217 @@
+---
+/**
+ * Lightbox: one modal photo viewer per page (artifact "photo spotlight").
+ * Opens from any <LightboxTrigger>; arrows/keys step through the trigger's
+ * group, Escape or a backdrop click closes. Enters with a short fade + scale
+ * from center (plain fade under reduced motion).
+ */
+import { useTranslations } from "../../i18n/ui";
+import type { Locale } from "../../i18n/utils";
+
+const locale = (Astro.currentLocale ?? "id") as Locale;
+const t = useTranslations(locale);
+
+const iconButton =
+	"pressable inline-flex h-11 w-11 items-center justify-center rounded-full border border-highlight/35 text-highlight transition-colors hover:bg-highlight/10";
+---
+
+<dialog id="lightbox" class="lightbox" aria-label={t.lightbox.dialogLabel}>
+	<figure class="m-0">
+		<img
+			data-lightbox-img
+			alt=""
+			class="mx-auto max-h-[calc(92vh-5rem)] w-auto max-w-full rounded-lg"
+		/>
+	</figure>
+	<!-- Controls sit under the photo so they stay in thumb reach on phones:
+	     prev / counter / next centered, close on the right. -->
+	<div
+		class="mt-4 grid grid-cols-[2.75rem_1fr_2.75rem] items-center text-sm text-highlight"
+	>
+		<span aria-hidden="true"></span>
+		<div class="flex items-center justify-center gap-4">
+			<button
+				type="button"
+				data-lightbox-prev
+				aria-label={t.lightbox.prev}
+				class={iconButton}
+			>
+				<svg
+					aria-hidden="true"
+					viewBox="0 0 24 24"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="1.6"
+					stroke-linecap="round"
+					stroke-linejoin="round"
+					class="h-5 w-5"><path d="M15 6l-6 6 6 6"></path></svg
+				>
+			</button>
+			<span data-lightbox-count class="min-w-[3.5rem] text-center tabular-nums"
+			></span>
+			<button
+				type="button"
+				data-lightbox-next
+				aria-label={t.lightbox.next}
+				class={iconButton}
+			>
+				<svg
+					aria-hidden="true"
+					viewBox="0 0 24 24"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="1.6"
+					stroke-linecap="round"
+					stroke-linejoin="round"
+					class="h-5 w-5"><path d="M9 6l6 6-6 6"></path></svg
+				>
+			</button>
+		</div>
+		<button
+			type="button"
+			data-lightbox-close
+			aria-label={t.lightbox.close}
+			class={iconButton}
+		>
+			<svg
+				aria-hidden="true"
+				viewBox="0 0 24 24"
+				fill="none"
+				stroke="currentColor"
+				stroke-width="1.6"
+				stroke-linecap="round"
+				class="h-5 w-5"><path d="M6 6l12 12M18 6L6 18"></path></svg
+			>
+		</button>
+	</div>
+</dialog>
+
+<style>
+	.lightbox {
+		border: 0;
+		padding: 0;
+		margin: auto;
+		background: transparent;
+		width: 100%;
+		max-width: min(1100px, 94vw);
+		max-height: 92vh;
+		overflow: visible;
+		opacity: 1;
+		transform: none;
+		transition:
+			opacity 240ms var(--ease-out),
+			transform 240ms var(--ease-out),
+			overlay 240ms allow-discrete,
+			display 240ms allow-discrete;
+	}
+	.lightbox:not([open]) {
+		opacity: 0;
+		transform: scale(0.96);
+	}
+	@starting-style {
+		.lightbox[open] {
+			opacity: 0;
+			transform: scale(0.96);
+		}
+	}
+	.lightbox::backdrop {
+		background: rgb(16 22 16 / 0.86);
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.lightbox,
+		.lightbox:not([open]) {
+			transform: none;
+		}
+		@starting-style {
+			.lightbox[open] {
+				transform: none;
+			}
+		}
+	}
+</style>
+
+<script>
+	type LightboxWindow = Window & { __lightboxBound?: boolean };
+	const lbWindow = window as LightboxWindow;
+
+	let items: HTMLElement[] = [];
+	let index = 0;
+
+	function getParts() {
+		const dialog = document.getElementById(
+			"lightbox",
+		) as HTMLDialogElement | null;
+		if (!dialog) return null;
+		const img = dialog.querySelector<HTMLImageElement>("[data-lightbox-img]");
+		const count = dialog.querySelector<HTMLElement>("[data-lightbox-count]");
+		if (!img || !count) return null;
+		return { dialog, img, count };
+	}
+
+	function show(next: number): void {
+		const parts = getParts();
+		if (!parts || items.length === 0) return;
+		index = (next + items.length) % items.length;
+		const trigger = items[index];
+		if (!trigger) return;
+		parts.img.src = trigger.dataset.lightboxSrc ?? "";
+		parts.img.alt = trigger.dataset.lightboxAlt ?? "";
+		parts.count.textContent = `${index + 1} / ${items.length}`;
+		const single = items.length < 2;
+		parts.dialog
+			.querySelectorAll<HTMLElement>(
+				"[data-lightbox-prev], [data-lightbox-next]",
+			)
+			.forEach((button) => {
+				button.hidden = single;
+			});
+	}
+
+	function open(trigger: HTMLElement): void {
+		const parts = getParts();
+		if (!parts) return;
+		const group = trigger.dataset.lightboxGroup ?? "";
+		items = Array.from(
+			document.querySelectorAll<HTMLElement>("[data-lightbox-src]"),
+		).filter((el) => el.dataset.lightboxGroup === group);
+		show(Math.max(0, items.indexOf(trigger)));
+		parts.dialog.showModal();
+	}
+
+	if (!lbWindow.__lightboxBound) {
+		lbWindow.__lightboxBound = true;
+
+		document.addEventListener("click", (event) => {
+			const target = event.target instanceof Element ? event.target : null;
+			if (!target) return;
+			const parts = getParts();
+
+			const trigger = target.closest<HTMLElement>("[data-lightbox-src]");
+			if (trigger) {
+				event.preventDefault();
+				open(trigger);
+				return;
+			}
+			if (!parts?.dialog.open) return;
+			if (target.closest("[data-lightbox-prev]")) show(index - 1);
+			else if (target.closest("[data-lightbox-next]")) show(index + 1);
+			else if (
+				target.closest("[data-lightbox-close]") ||
+				target === parts.dialog
+			)
+				parts.dialog.close();
+		});
+
+		document.addEventListener("keydown", (event) => {
+			const parts = getParts();
+			if (!parts?.dialog.open) return;
+			if (event.key === "ArrowRight") show(index + 1);
+			if (event.key === "ArrowLeft") show(index - 1);
+		});
+
+		// Never carry an open dialog across a view-transition swap.
+		document.addEventListener("astro:before-swap", () => {
+			getParts()?.dialog.close();
+		});
+	}
+</script>

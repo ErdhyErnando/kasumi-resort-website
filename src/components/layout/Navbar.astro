@@ -5,6 +5,8 @@ import { useTranslations } from "../../i18n/ui";
 import { getLocalizedPath } from "../../i18n/utils";
 import type { Locale } from "../../i18n/utils";
 import Button from "../ui/Button.astro";
+import { Image } from "astro:assets";
+import kasumiMark from "../../assets/brand/kasumi-mark.png";
 
 const locale = (Astro.currentLocale ?? "id") as Locale;
 const t = useTranslations(locale);
@@ -26,8 +28,18 @@ const alternateLabel = locale === "id" ? "EN" : "ID";
 		<!-- Logo -->
 		<a
 			href={`/${locale}/`}
-			class="flex items-center gap-2 font-heading text-xl font-bold text-white!"
+			class="flex items-center gap-2.5 font-heading text-xl font-bold text-white!"
 		>
+			<!-- Sun + tree mark from the Kasumi logo, original colors.
+			     Decorative: the site name next to it is the link text. -->
+			<Image
+				src={kasumiMark}
+				alt=""
+				width={72}
+				height={72}
+				loading="eager"
+				class="h-9 w-9 shrink-0 drop-shadow-[0_1px_6px_rgb(0_0_0/0.35)]"
+			/>
 			{SITE_NAME}
 		</a>
 
