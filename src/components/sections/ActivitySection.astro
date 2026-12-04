@@ -16,10 +16,14 @@ const locale = (Astro.currentLocale ?? "id") as Locale;
 const t = useTranslations(locale);
 
 const activityImages = [activityAtv, activityCampfire, activityTrekking];
+// Per-photo focal points for the square/wide object-cover thumbs:
+// the campfire pit sits low in its frame, so it needs bottom anchoring.
+const activityPositions = ["object-center", "object-bottom", "object-center"];
 
 const activities = t.activity.items.map((item, i) => ({
 	...item,
-	image: activityImages[i],
+	image: activityImages[i]!,
+	position: activityPositions[i]!,
 }));
 ---
 
@@ -35,7 +39,6 @@ const activities = t.activity.items.map((item, i) => ({
 				>
 					{t.activity.headingLine1}
 					<br />{t.activity.headingLine2}
-					<br />{t.activity.headingLine3}
 				</h2>
 			</div>
 
@@ -55,7 +58,10 @@ const activities = t.activity.items.map((item, i) => ({
 									widths={[192, 384, 512]}
 									sizes="(min-width: 640px) 192px, 100vw"
 									loading="lazy"
-									class="h-full w-full object-cover"
+									class:list={[
+										"h-full w-full object-cover",
+										activity.position,
+									]}
 								/>
 							</div>
 

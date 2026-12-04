@@ -15,7 +15,14 @@ const locale = (Astro.currentLocale ?? "id") as Locale;
 const t = useTranslations(locale);
 
 const imageSrcs = [intro1, intro2, intro3];
-const images = imageSrcs.map((src, i) => ({ src, alt: t.intro.images[i].alt }));
+// Per-photo focal points: intro-3's subject (tent + stream) sits low in
+// the frame, so center-cropping would cut it off in the 3/2 cards.
+const imagePositions = ["object-center", "object-center", "object-bottom"];
+const images = imageSrcs.map((src, i) => ({
+	src,
+	alt: t.intro.images[i]!.alt,
+	position: imagePositions[i]!,
+}));
 ---
 
 <section class="bg-highlight py-32 md:py-28 lg:py-32">
@@ -40,7 +47,7 @@ const images = imageSrcs.map((src, i) => ({ src, alt: t.intro.images[i].alt }));
 	<!-- Image Carousel — overflows container edges for editorial feel -->
 	<div class="relative" data-animate="fade-up">
 		<div
-			class="flex gap-5 overflow-x-auto scroll-smooth snap-x snap-mandatory pb-4 px-2 md:px-0 scrollbar-hide md:gap-6 lg:justify-center"
+			class="flex gap-5 overflow-x-auto scroll-smooth snap-x snap-mandatory pb-4 px-2 md:px-0 scrollbar-hide md:gap-6 lg:justify-center-safe"
 		>
 			{
 				images.map((img, i) => (
@@ -54,7 +61,7 @@ const images = imageSrcs.map((src, i) => ({ src, alt: t.intro.images[i].alt }));
 							widths={[480, 740, 1000]}
 							sizes="(max-width: 768px) 70vw, 740px"
 							loading={i === 0 ? "eager" : "lazy"}
-							class="h-full w-full object-cover"
+							class:list={["h-full w-full object-cover", img.position]}
 						/>
 					</div>
 				))

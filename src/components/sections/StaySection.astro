@@ -1,0 +1,93 @@
+---
+/**
+ * StaySection — Bridges Facilities and Location with the villa vs camping choice.
+ * Same green rounded-block language as ActivitySection (sticky left heading,
+ * right column), but the rows are full-card image links — photo with bottom
+ * scrim and overlay text — so the two green sections don't rhyme too closely.
+ */
+import { Image } from "astro:assets";
+import villaImage from "../../assets/villa/sora-1.webp";
+import campingImage from "../../assets/intro-2.webp";
+import { useTranslations } from "../../i18n/ui";
+import type { Locale } from "../../i18n/utils";
+
+const locale = (Astro.currentLocale ?? "id") as Locale;
+const t = useTranslations(locale);
+
+const stayImages = [villaImage, campingImage];
+const stayHrefs = [`/${locale}/villa`, `/${locale}/camping`];
+
+const stays = t.stay.items.map((item, i) => ({
+	...item,
+	image: stayImages[i]!,
+	href: stayHrefs[i]!,
+}));
+---
+
+<section class="px-4 py-24 md:px-8 lg:px-12 rounded-3xl bg-secondary">
+	<div class="overflow-hidden">
+		<div class="flex flex-col lg:flex-row">
+			<!-- Left Panel (Sticky) — mirrors ActivitySection -->
+			<div
+				class="p-8 md:p-10 lg:sticky lg:top-0 lg:self-start lg:w-[38%] lg:p-14"
+			>
+				<h2
+					class="font-heading text-2xl font-bold leading-tight text-dark md:text-3xl lg:text-4xl"
+				>
+					{t.stay.headingLine1}
+					<br />{t.stay.headingLine2}
+				</h2>
+			</div>
+
+			<!-- Right Column (Stay option cards) -->
+			<div class="flex-1 space-y-8 p-6 pt-0 md:p-10 md:pt-0 lg:p-14">
+				{
+					stays.map((stay) => (
+						<a
+							href={stay.href}
+							data-animate="fade-up"
+							class="no-touch-lift group relative block overflow-hidden rounded-2xl shadow-sm transition-shadow duration-200 hover:shadow-md"
+						>
+							<div class="h-72 overflow-hidden md:h-80">
+								<Image
+									src={stay.image}
+									alt={stay.name}
+									widths={[640, 1024]}
+									sizes="(min-width: 1024px) 55vw, 100vw"
+									loading="lazy"
+									class="h-full w-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.03]"
+								/>
+							</div>
+							<div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-dark/75 via-dark/15 to-transparent" />
+							<div class="absolute inset-x-0 bottom-0 p-6 md:p-8">
+								<h3 class="font-heading text-2xl font-bold text-white! md:text-3xl">
+									{stay.name}
+								</h3>
+								<p class="mt-2 max-w-md text-sm leading-relaxed text-white/85! md:text-base">
+									{stay.description}
+								</p>
+								<span class="mt-3 inline-flex items-center gap-1 text-sm font-medium text-white!">
+									{stay.linkLabel}
+									<svg
+										xmlns="http://www.w3.org/2000/svg"
+										width="14"
+										height="14"
+										viewBox="0 0 24 24"
+										fill="none"
+										stroke="currentColor"
+										stroke-width="2"
+										stroke-linecap="round"
+										stroke-linejoin="round"
+									>
+										<path d="M5 12h14" />
+										<path d="m12 5 7 7-7 7" />
+									</svg>
+								</span>
+							</div>
+						</a>
+					))
+				}
+			</div>
+		</div>
+	</div>
+</section>

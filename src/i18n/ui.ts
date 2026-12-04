@@ -6,7 +6,6 @@ export type UiTranslations = {
 	activity: {
 		headingLine1: string;
 		headingLine2: string;
-		headingLine3: string;
 		bookingLabel: string;
 		items: { name: string; description: string; waMessage: string }[];
 	};
@@ -14,6 +13,11 @@ export type UiTranslations = {
 		headline: string;
 		subtitle: string;
 		items: { name: string; description: string }[];
+	};
+	stay: {
+		headingLine1: string;
+		headingLine2: string;
+		items: { name: string; description: string; linkLabel: string }[];
 	};
 	location: {
 		line1: string;
@@ -152,9 +156,8 @@ const id: UiTranslations = {
 	},
 
 	activity: {
-		headingLine1: "Aktivitas Seru",
-		headingLine2: "untuk kamu",
-		headingLine3: "dan Keluarga",
+		headingLine1: "Aktivitas seru",
+		headingLine2: "untuk kamu dan keluarga",
 		bookingLabel: "booking",
 		items: [
 			{
@@ -199,6 +202,25 @@ const id: UiTranslations = {
 				name: "Akses Wi-Fi",
 				description:
 					"Akses Wi-Fi tersedia untuk tetap terhubung meskipun di tengah hutan.",
+			},
+		],
+	},
+
+	stay: {
+		headingLine1: "Menginap di tengah",
+		headingLine2: "hutan Halimun",
+		items: [
+			{
+				name: "Villa",
+				description:
+					"10 villa di tengah hutan dengan kamar mandi bersih, dapur, dan teras untuk bersantai. Pilih dari studio yang intim hingga villa 2 lantai untuk keluarga besar.",
+				linkLabel: "Lihat villa",
+			},
+			{
+				name: "Camping",
+				description:
+					"79 spot camping dalam 5 kategori, dari Riverside hingga Valley. Bawa tenda sendiri atau sewa di lokasi, lalu bangun dengan pemandangan pegunungan.",
+				linkLabel: "Lihat area camping",
 			},
 		],
 	},
@@ -373,9 +395,8 @@ const en: UiTranslations = {
 	},
 
 	activity: {
-		headingLine1: "Exciting Activities",
-		headingLine2: "for You",
-		headingLine3: "and Family",
+		headingLine1: "Exciting activities",
+		headingLine2: "for you and family",
 		bookingLabel: "book now",
 		items: [
 			{
@@ -421,6 +442,25 @@ const en: UiTranslations = {
 				name: "Wi-Fi Access",
 				description:
 					"Wi-Fi access available to stay connected even in the middle of the forest.",
+			},
+		],
+	},
+
+	stay: {
+		headingLine1: "Stay in the heart",
+		headingLine2: "of Halimun forest",
+		items: [
+			{
+				name: "Villas",
+				description:
+					"10 villas in the forest with clean bathrooms, kitchens, and terraces for slow mornings. Choose from intimate studios to 2 level villas for big families.",
+				linkLabel: "View villas",
+			},
+			{
+				name: "Camping",
+				description:
+					"79 pitches across 5 categories, from Riverside to Valley. Bring your own tent or rent on site, then wake up to mountain views.",
+				linkLabel: "View camping areas",
 			},
 		],
 	},
